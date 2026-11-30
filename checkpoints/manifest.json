@@ -1,0 +1,14 @@
+{
+  "tictactoe.pt": {
+    "bytes": 28251,
+    "sha256": "38072951f6099c13cda1b5ad86d9c776b538f413bdb19c84bf3b45ec35bf1f59"
+  },
+  "tictactoe_history.json": {
+    "bytes": 2552,
+    "sha256": "7628790f8829664141cf0ebabc2e03bc03c88ba83e9135b3fef0c96240bb1ecd"
+  },
+  "tictactoe_training.pt": {
+    "bytes": 517020,
+    "sha256": "5bf4c64967986607e3eaacbb45f9823872180084d0b41a55e7d851e36dc52e8b"
+  }
+}

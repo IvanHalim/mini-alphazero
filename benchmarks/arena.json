@@ -1,0 +1,248 @@
+{
+  "game": "tictactoe",
+  "checkpoint": "tictactoe.pt",
+  "metadata": {
+    "iterations": 12,
+    "config": {
+      "game": "tictactoe",
+      "hidden": 64,
+      "games_per_iteration": 32,
+      "simulations": 64,
+      "steps_per_iteration": 80,
+      "batch_size": 64,
+      "learning_rate": 0.003,
+      "weight_decay": 0.0001,
+      "buffer_size": 10000,
+      "temperature_moves": 6,
+      "noise_fraction": 0.25,
+      "dirichlet_alpha": 0.3,
+      "augment": true,
+      "seed": 7
+    },
+    "trained_by": "self-play"
+  },
+  "python": "3.12.14",
+  "torch": "2.15.0+cpu",
+  "numpy": "2.3.5",
+  "device": "cpu",
+  "threads": 1,
+  "results": [
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 68,
+      "draws": 9,
+      "losses": 23,
+      "score": 0.725,
+      "score_95pct_hoeffding": [
+        0.589189848425938,
+        0.8608101515740619
+      ],
+      "relative_elo_from_score": 168.40212509629242,
+      "by_seat": {
+        "first": {
+          "wins": 45,
+          "draws": 4,
+          "losses": 1
+        },
+        "second": {
+          "wins": 23,
+          "draws": 5,
+          "losses": 22
+        }
+      },
+      "mean_moves": 6.8,
+      "agent": "untrained_policy",
+      "opponent": "random",
+      "simulations": 0,
+      "seconds": 0.127
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 94,
+      "draws": 4,
+      "losses": 2,
+      "score": 0.96,
+      "score_95pct_hoeffding": [
+        0.824189848425938,
+        1
+      ],
+      "relative_elo_from_score": 552.0844966846423,
+      "by_seat": {
+        "first": {
+          "wins": 48,
+          "draws": 2,
+          "losses": 0
+        },
+        "second": {
+          "wins": 46,
+          "draws": 2,
+          "losses": 2
+        }
+      },
+      "mean_moves": 6.24,
+      "agent": "trained_policy",
+      "opponent": "random",
+      "simulations": 0,
+      "seconds": 0.062
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 0,
+      "draws": 76,
+      "losses": 24,
+      "score": 0.38,
+      "score_95pct_hoeffding": [
+        0.24418984842593805,
+        0.515810151574062
+      ],
+      "relative_elo_from_score": -85.04323715257749,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 50,
+          "losses": 0
+        },
+        "second": {
+          "wins": 0,
+          "draws": 26,
+          "losses": 24
+        }
+      },
+      "mean_moves": 8.52,
+      "agent": "untrained_puct",
+      "opponent": "minimax",
+      "simulations": 64,
+      "seconds": 6.522
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 0,
+      "draws": 94,
+      "losses": 6,
+      "score": 0.47,
+      "score_95pct_hoeffding": [
+        0.334189848425938,
+        0.6058101515740619
+      ],
+      "relative_elo_from_score": -20.871204666028646,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 50,
+          "losses": 0
+        },
+        "second": {
+          "wins": 0,
+          "draws": 44,
+          "losses": 6
+        }
+      },
+      "mean_moves": 8.88,
+      "agent": "trained_puct",
+      "opponent": "minimax",
+      "simulations": 64,
+      "seconds": 6.643
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 0,
+      "draws": 86,
+      "losses": 14,
+      "score": 0.43,
+      "score_95pct_hoeffding": [
+        0.29418984842593804,
+        0.5658101515740619
+      ],
+      "relative_elo_from_score": -48.96256003716197,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 50,
+          "losses": 0
+        },
+        "second": {
+          "wins": 0,
+          "draws": 36,
+          "losses": 14
+        }
+      },
+      "mean_moves": 8.94,
+      "agent": "trained_policy",
+      "opponent": "minimax",
+      "simulations": 0,
+      "seconds": 3.386
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 0,
+      "draws": 71,
+      "losses": 29,
+      "score": 0.355,
+      "score_95pct_hoeffding": [
+        0.21918984842593803,
+        0.49081015157406194
+      ],
+      "relative_elo_from_score": -103.73254463206946,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 49,
+          "losses": 1
+        },
+        "second": {
+          "wins": 0,
+          "draws": 22,
+          "losses": 28
+        }
+      },
+      "mean_moves": 8.29,
+      "agent": "classical_uct",
+      "opponent": "minimax",
+      "simulations": 64,
+      "seconds": 5.502
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 92,
+      "draws": 8,
+      "losses": 0,
+      "score": 0.96,
+      "score_95pct_hoeffding": [
+        0.824189848425938,
+        1
+      ],
+      "relative_elo_from_score": 552.0844966846423,
+      "by_seat": {
+        "first": {
+          "wins": 48,
+          "draws": 2,
+          "losses": 0
+        },
+        "second": {
+          "wins": 44,
+          "draws": 6,
+          "losses": 0
+        }
+      },
+      "mean_moves": 6.2,
+      "agent": "trained_puct",
+      "opponent": "random",
+      "simulations": 64,
+      "seconds": 2.775
+    }
+  ],
+  "limitations": [
+    "One training seed; small finite benchmark, not a proof of optimal play.",
+    "Evaluation seeds differ from training. No evaluation outcomes used for gradients.",
+    "Same simulation budget is not the same time/compute budget.",
+    "Relative Elo is descriptive per matchup, not a calibrated rating.",
+    "Othello supports the pipeline but has no strength-trained supplied checkpoint."
+  ]
+}

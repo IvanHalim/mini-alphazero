@@ -1,0 +1,122 @@
+[
+  {
+    "iteration": 1,
+    "positions": 235,
+    "buffer_size": 235,
+    "policy_loss": 2.0631692335009575,
+    "value_loss": 0.6091440804302692,
+    "first_wins": 21,
+    "draws": 8,
+    "second_wins": 3
+  },
+  {
+    "iteration": 2,
+    "positions": 212,
+    "buffer_size": 447,
+    "policy_loss": 1.7589498728513717,
+    "value_loss": 0.5342479851096869,
+    "first_wins": 19,
+    "draws": 7,
+    "second_wins": 6
+  },
+  {
+    "iteration": 3,
+    "positions": 226,
+    "buffer_size": 673,
+    "policy_loss": 1.6365384012460709,
+    "value_loss": 0.5403241597115993,
+    "first_wins": 20,
+    "draws": 6,
+    "second_wins": 6
+  },
+  {
+    "iteration": 4,
+    "positions": 235,
+    "buffer_size": 908,
+    "policy_loss": 1.5732253730297088,
+    "value_loss": 0.513379018008709,
+    "first_wins": 16,
+    "draws": 11,
+    "second_wins": 5
+  },
+  {
+    "iteration": 5,
+    "positions": 231,
+    "buffer_size": 1139,
+    "policy_loss": 1.5521426603198052,
+    "value_loss": 0.5477672595530748,
+    "first_wins": 12,
+    "draws": 11,
+    "second_wins": 9
+  },
+  {
+    "iteration": 6,
+    "positions": 221,
+    "buffer_size": 1360,
+    "policy_loss": 1.537268489599228,
+    "value_loss": 0.5356468427926302,
+    "first_wins": 21,
+    "draws": 6,
+    "second_wins": 5
+  },
+  {
+    "iteration": 7,
+    "positions": 215,
+    "buffer_size": 1575,
+    "policy_loss": 1.4818466678261757,
+    "value_loss": 0.5283987153321504,
+    "first_wins": 16,
+    "draws": 9,
+    "second_wins": 7
+  },
+  {
+    "iteration": 8,
+    "positions": 241,
+    "buffer_size": 1816,
+    "policy_loss": 1.4628474310040473,
+    "value_loss": 0.5126374807208777,
+    "first_wins": 13,
+    "draws": 14,
+    "second_wins": 5
+  },
+  {
+    "iteration": 9,
+    "positions": 238,
+    "buffer_size": 2054,
+    "policy_loss": 1.4111660495400429,
+    "value_loss": 0.48410629071295264,
+    "first_wins": 15,
+    "draws": 13,
+    "second_wins": 4
+  },
+  {
+    "iteration": 10,
+    "positions": 233,
+    "buffer_size": 2287,
+    "policy_loss": 1.3971959114074708,
+    "value_loss": 0.4897292997688055,
+    "first_wins": 13,
+    "draws": 12,
+    "second_wins": 7
+  },
+  {
+    "iteration": 11,
+    "positions": 240,
+    "buffer_size": 2527,
+    "policy_loss": 1.3614095881581307,
+    "value_loss": 0.4383865106850863,
+    "first_wins": 17,
+    "draws": 15,
+    "second_wins": 0
+  },
+  {
+    "iteration": 12,
+    "positions": 236,
+    "buffer_size": 2763,
+    "policy_loss": 1.3458161607384682,
+    "value_loss": 0.4365881074219942,
+    "first_wins": 13,
+    "draws": 15,
+    "second_wins": 4
+  }
+]

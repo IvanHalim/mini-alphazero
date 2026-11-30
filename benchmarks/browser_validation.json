@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "checks": [
+    "Neural game: human move, AI reply and search statistics",
+    "Undo and non-mutating hint",
+    "Learning panel and seven measured benchmark rows",
+    "Second-player opening",
+    "Full game and terminal controls",
+    "6x6 and 8x8 Othello legal moves and flips; missing models visibly disabled",
+    "390px mobile layout without horizontal overflow",
+    "Invalid configuration and cross-origin write rejection"
+  ],
+  "javascript_errors": [],
+  "external_requests": [],
+  "seconds": 3.34,
+  "desktop": [
+    1440,
+    1080
+  ],
+  "mobile": [
+    390,
+    844
+  ]
+}

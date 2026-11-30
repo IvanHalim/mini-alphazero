@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "project",
+    "status": "passed",
+    "code_cells": 38,
+    "explanation_cells": 29,
+    "svg_outputs": 5,
+    "widget_callbacks": "move, inspect and reset passed",
+    "schema_validation": "passed",
+    "seconds": 16.64,
+    "python": "3.12.14",
+    "execution": "Fresh IPython process; Jupyter server/kernel transport not tested"
+  },
+  {
+    "mode": "standalone",
+    "status": "passed",
+    "code_cells": 38,
+    "explanation_cells": 29,
+    "svg_outputs": 5,
+    "widget_callbacks": "move, inspect and reset passed",
+    "schema_validation": "passed",
+    "seconds": 15.2,
+    "python": "3.12.14",
+    "execution": "Fresh IPython process; Jupyter server/kernel transport not tested"
+  }
+]

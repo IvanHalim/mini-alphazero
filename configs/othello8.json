@@ -1,0 +1,1 @@
+{"game":"othello8","hidden":128,"games_per_iteration":8,"simulations":48,"steps_per_iteration":80,"batch_size":64,"learning_rate":0.001,"weight_decay":0.0001,"buffer_size":16000,"temperature_moves":20,"noise_fraction":0.25,"dirichlet_alpha":0.3,"augment":true,"seed":7}
