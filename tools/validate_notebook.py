@@ -1,5 +1,7 @@
 """Execute all lesson cells in fresh project and standalone IPython processes."""
 import argparse
+from contextlib import contextmanager
+from importlib.abc import MetaPathFinder
 import json
 from pathlib import Path
 import subprocess
@@ -11,7 +13,42 @@ ROOT=Path(__file__).resolve().parents[1]
 NOTEBOOK=ROOT/'Build_Mini_AlphaZero_Step_by_Step.ipynb'
 
 
-def worker(mode,write_outputs):
+@contextmanager
+def without_project_package():
+    """Simulate an uninstalled project while retaining notebook dependencies.
+
+    Changing cwd alone does not hide editable or wheel installations. Block
+    only the project import namespace in this fresh worker, including submodules.
+    """
+    package = 'mini_alphazero'
+    if any(name == package or name.startswith(package + ".") for name in sys.modules):
+        raise RuntimeError("Standalone worker already loaded the project package")
+
+    class BlockProjectImports(MetaPathFinder):
+        def find_spec(self, fullname, path=None, target=None):
+            if fullname == package or fullname.startswith(package + "."):
+                raise ModuleNotFoundError(
+                    "Project imports are disabled for standalone notebook validation",
+                    name=fullname,
+                )
+            return None
+
+    blocker = BlockProjectImports()
+    sys.meta_path.insert(0, blocker)
+    try:
+        yield
+    finally:
+        sys.meta_path.remove(blocker)
+
+
+def worker(mode, write_outputs):
+    if mode == "standalone":
+        with without_project_package():
+            return execute_notebook(mode, write_outputs)
+    return execute_notebook(mode, write_outputs)
+
+
+def execute_notebook(mode,write_outputs):
     from IPython.core.interactiveshell import InteractiveShell
     from IPython.utils.capture import capture_output
     import nbformat
@@ -51,6 +88,7 @@ def worker(mode,write_outputs):
     nbformat.validate(nbformat.from_dict(notebook))
     if write_outputs:NOTEBOOK.write_text(json.dumps(notebook,indent=1,ensure_ascii=False)+'\n')
     return {'mode':mode,'status':'passed','code_cells':count,
+            'project_imports':'blocked' if mode=='standalone' else 'enabled',
             'explanation_cells':sum(c['cell_type']=='markdown' for c in notebook['cells']),
             'svg_outputs':sum('image/svg+xml' in o.get('data',{}) for c in notebook['cells'] for o in c.get('outputs',[])),
             'widget_callbacks':'move, inspect and reset passed','schema_validation':'passed',

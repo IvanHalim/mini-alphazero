@@ -170,7 +170,7 @@ python -m pytest -q
 python tools/validate_notebook.py --write-outputs
 ```
 
-The notebook validator executes every cell in a fresh IPython process twice: once inside the project and once from an isolated standalone directory. It validates notebook schema and exercises the widget's move, inspect and reset callbacks. It does **not** claim to test the full Jupyter server or kernel transport. Browser UI checks use Playwright on desktop and mobile viewports.
+The notebook validator executes every cell in a fresh IPython process twice: once inside the project and once from a standalone directory. The standalone worker blocks imports of `mini_alphazero` and its submodules, simulating an uninstalled project even when an editable or wheel installation is present; other notebook dependencies remain available. The project worker keeps imports enabled for the package cross-check. It validates notebook schema and exercises the widget's move, inspect and reset callbacks. It does **not** claim to test the full Jupyter server or kernel transport. Browser UI checks use Playwright on desktop and mobile viewports.
 
 Optional browser verification:
 
