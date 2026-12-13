@@ -6,13 +6,13 @@
     "Learning panel and seven measured benchmark rows",
     "Second-player opening",
     "Full game and terminal controls",
-    "6x6 and 8x8 Othello legal moves and flips; missing models visibly disabled",
+    "Trained 6x6 Othello neural reply and visits, 8x8 flips and unavailable model control",
     "390px mobile layout without horizontal overflow",
     "Invalid configuration and cross-origin write rejection"
   ],
   "javascript_errors": [],
   "external_requests": [],
-  "seconds": 3.34,
+  "seconds": 2.2,
   "desktop": [
     1440,
     1080

@@ -1,8 +1,10 @@
 {
   "status": "passed",
-  "tests": 43,
-  "failures": 0,
+  "tests": 73,
   "errors": 0,
+  "failures": 0,
   "skipped": 0,
-  "seconds": 4.748
+  "junit_seconds": 2.874,
+  "python": "3.12.16",
+  "pytest": "9.2.0"
 }

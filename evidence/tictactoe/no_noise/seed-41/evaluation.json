@@ -1,0 +1,1058 @@
+{
+  "plan": {
+    "training_config": "tictactoe.json",
+    "seeds": [
+      7,
+      19,
+      41
+    ],
+    "milestones": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "variants": [
+      "standard",
+      "no_noise",
+      "no_symmetry"
+    ],
+    "budgets": [
+      0,
+      16,
+      64
+    ],
+    "intermediate_budgets": [
+      0,
+      16
+    ],
+    "opponents": [
+      "random",
+      "minimax"
+    ],
+    "opponent_depth": 3,
+    "evaluation_games": 60,
+    "match_seed": 60000,
+    "position_seed": 90000
+  },
+  "variant": "no_noise",
+  "training_seed": 41,
+  "game": "tictactoe",
+  "rows": [
+    {
+      "iteration": 12,
+      "agent": "policy",
+      "simulations": 0,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 57,
+          "draws": 2,
+          "losses": 1,
+          "score": 0.9666666666666667,
+          "score_95pct_hoeffding": [
+            0.7913365149025844,
+            1
+          ],
+          "relative_elo_from_score": 584.9591991595826,
+          "by_seat": {
+            "first": {
+              "wins": 30,
+              "draws": 0,
+              "losses": 0
+            },
+            "second": {
+              "wins": 27,
+              "draws": 2,
+              "losses": 1
+            }
+          },
+          "mean_moves": 6.516666666666667,
+          "seconds": 0.02023295799972402
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 0,
+          "draws": 55,
+          "losses": 5,
+          "score": 0.4583333333333333,
+          "score_95pct_hoeffding": [
+            0.28300318156925097,
+            0.6336634850974157
+          ],
+          "relative_elo_from_score": -29.020266859444714,
+          "by_seat": {
+            "first": {
+              "wins": 0,
+              "draws": 30,
+              "losses": 0
+            },
+            "second": {
+              "wins": 0,
+              "draws": 25,
+              "losses": 5
+            }
+          },
+          "mean_moves": 8.866666666666667,
+          "seconds": 0.06953670800066902
+        }
+      },
+      "positions": {
+        "agent": "policy",
+        "seed": 90000,
+        "simulations": 0,
+        "overall": {
+          "positions": 4520,
+          "optimal": 4225,
+          "optimal_fraction": 0.9347345132743363,
+          "choices_that_matter": 3191,
+          "optimal_fraction_when_choice_matters": 0.9075524913820119,
+          "exact_wins": 2836,
+          "exact_draws": 1052,
+          "unavoidable_losses": 632,
+          "win_to_draw": 112,
+          "win_to_loss": 70,
+          "draw_to_loss": 113,
+          "network_value": {
+            "mae": 0.5448829894270764,
+            "rmse": 0.6753701535485966,
+            "bias": -0.24059395075275253
+          },
+          "optimal_prior_mass": 0.8139776019742555
+        },
+        "by": {
+          "player": {
+            "X": {
+              "positions": 2423,
+              "optimal": 2269,
+              "optimal_fraction": 0.9364424267437061,
+              "choices_that_matter": 1732,
+              "optimal_fraction_when_choice_matters": 0.9110854503464203,
+              "exact_wins": 1830,
+              "exact_draws": 441,
+              "unavoidable_losses": 152,
+              "win_to_draw": 93,
+              "win_to_loss": 43,
+              "draw_to_loss": 18,
+              "network_value": {
+                "mae": 0.5024040833378773,
+                "rmse": 0.6226668092037341,
+                "bias": -0.2921387713257507
+              },
+              "optimal_prior_mass": 0.8243352479252881
+            },
+            "O": {
+              "positions": 2097,
+              "optimal": 1956,
+              "optimal_fraction": 0.932761087267525,
+              "choices_that_matter": 1459,
+              "optimal_fraction_when_choice_matters": 0.9033584647018505,
+              "exact_wins": 1006,
+              "exact_draws": 611,
+              "unavoidable_losses": 480,
+              "win_to_draw": 19,
+              "win_to_loss": 27,
+              "draw_to_loss": 95,
+              "network_value": {
+                "mae": 0.593965673954558,
+                "rmse": 0.7315537591513445,
+                "bias": -0.18103596303297445
+              },
+              "optimal_prior_mass": 0.8020097545067546
+            }
+          },
+          "stage": {
+            "early_0_2": {
+              "positions": 82,
+              "optimal": 75,
+              "optimal_fraction": 0.9146341463414634,
+              "choices_that_matter": 69,
+              "optimal_fraction_when_choice_matters": 0.8985507246376812,
+              "exact_wins": 48,
+              "exact_draws": 34,
+              "unavoidable_losses": 0,
+              "win_to_draw": 2,
+              "win_to_loss": 5,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.3780454205655743,
+                "rmse": 0.44324029753239846,
+                "bias": -0.2434797672520778
+              },
+              "optimal_prior_mass": 0.6976836252434367
+            },
+            "middle_3_5": {
+              "positions": 2148,
+              "optimal": 1965,
+              "optimal_fraction": 0.914804469273743,
+              "choices_that_matter": 1594,
+              "optimal_fraction_when_choice_matters": 0.8851944792973652,
+              "exact_wins": 1174,
+              "exact_draws": 538,
+              "unavoidable_losses": 436,
+              "win_to_draw": 47,
+              "win_to_loss": 43,
+              "draw_to_loss": 93,
+              "network_value": {
+                "mae": 0.5622756392261975,
+                "rmse": 0.6878245374959389,
+                "bias": -0.17487096275312192
+              },
+              "optimal_prior_mass": 0.7642584498408189
+            },
+            "late_6_8": {
+              "positions": 2290,
+              "optimal": 2185,
+              "optimal_fraction": 0.9541484716157205,
+              "choices_that_matter": 1528,
+              "optimal_fraction_when_choice_matters": 0.931282722513089,
+              "exact_wins": 1614,
+              "exact_draws": 480,
+              "unavoidable_losses": 196,
+              "win_to_draw": 63,
+              "win_to_loss": 22,
+              "draw_to_loss": 20,
+              "network_value": {
+                "mae": 0.5345429321686183,
+                "rmse": 0.6704459972562337,
+                "bias": -0.3021382045825612
+              },
+              "optimal_prior_mass": 0.8647779709151083
+            }
+          },
+          "tactic": {
+            "no_immediate_threat": {
+              "positions": 678,
+              "optimal": 550,
+              "optimal_fraction": 0.8112094395280236,
+              "choices_that_matter": 467,
+              "optimal_fraction_when_choice_matters": 0.7259100642398286,
+              "exact_wins": 262,
+              "exact_draws": 408,
+              "unavoidable_losses": 8,
+              "win_to_draw": 58,
+              "win_to_loss": 15,
+              "draw_to_loss": 55,
+              "network_value": {
+                "mae": 0.3913376124942837,
+                "rmse": 0.4982238239449423,
+                "bias": -0.17600446739021117
+              },
+              "optimal_prior_mass": 0.6852958885694668
+            },
+            "opponent_win_in_one": {
+              "positions": 1484,
+              "optimal": 1409,
+              "optimal_fraction": 0.9494609164420486,
+              "choices_that_matter": 820,
+              "optimal_fraction_when_choice_matters": 0.9085365853658537,
+              "exact_wins": 216,
+              "exact_draws": 644,
+              "unavoidable_losses": 624,
+              "win_to_draw": 0,
+              "win_to_loss": 17,
+              "draw_to_loss": 58,
+              "network_value": {
+                "mae": 0.576108584428406,
+                "rmse": 0.7245773383819305,
+                "bias": 0.25232172718034235
+              },
+              "optimal_prior_mass": 0.8094910572971714
+            },
+            "win_in_one": {
+              "positions": 2358,
+              "optimal": 2266,
+              "optimal_fraction": 0.9609838846480068,
+              "choices_that_matter": 1904,
+              "optimal_fraction_when_choice_matters": 0.9516806722689075,
+              "exact_wins": 2358,
+              "exact_draws": 0,
+              "unavoidable_losses": 0,
+              "win_to_draw": 54,
+              "win_to_loss": 38,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.5693804375095446,
+                "rmse": 0.6874212493501345,
+                "bias": -0.5693804375095446
+              },
+              "optimal_prior_mass": 0.8538012805108296
+            }
+          },
+          "exact_value": {
+            "0": {
+              "positions": 1052,
+              "optimal": 939,
+              "optimal_fraction": 0.8925855513307985,
+              "choices_that_matter": 811,
+              "optimal_fraction_when_choice_matters": 0.8606658446362515,
+              "exact_wins": 0,
+              "exact_draws": 1052,
+              "unavoidable_losses": 0,
+              "win_to_draw": 0,
+              "win_to_loss": 0,
+              "draw_to_loss": 113,
+              "network_value": {
+                "mae": 0.2506292041609911,
+                "rmse": 0.3117360383035518,
+                "bias": 0.022009495861605676
+              },
+              "optimal_prior_mass": 0.7299097038278087
+            },
+            "1": {
+              "positions": 2836,
+              "optimal": 2654,
+              "optimal_fraction": 0.9358251057827927,
+              "choices_that_matter": 2380,
+              "optimal_fraction_when_choice_matters": 0.9235294117647059,
+              "exact_wins": 2836,
+              "exact_draws": 0,
+              "unavoidable_losses": 0,
+              "win_to_draw": 112,
+              "win_to_loss": 70,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.5835415790694416,
+                "rmse": 0.6990548109659953,
+                "bias": -0.5835415790694416
+              },
+              "optimal_prior_mass": 0.8037072470016859
+            },
+            "-1": {
+              "positions": 632,
+              "optimal": 632,
+              "optimal_fraction": 1.0,
+              "choices_that_matter": 0,
+              "optimal_fraction_when_choice_matters": null,
+              "exact_wins": 0,
+              "exact_draws": 0,
+              "unavoidable_losses": 632,
+              "win_to_draw": 0,
+              "win_to_loss": 0,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.8612108721393764,
+                "rmse": 0.9526460958030177,
+                "bias": 0.8612108721393764
+              },
+              "optimal_prior_mass": 1.0
+            }
+          },
+          "replay_orbit": {
+            "present": {
+              "positions": 2052,
+              "optimal": 1952,
+              "optimal_fraction": 0.9512670565302144,
+              "choices_that_matter": 1445,
+              "optimal_fraction_when_choice_matters": 0.9307958477508651,
+              "exact_wins": 1044,
+              "exact_draws": 680,
+              "unavoidable_losses": 328,
+              "win_to_draw": 37,
+              "win_to_loss": 20,
+              "draw_to_loss": 43,
+              "network_value": {
+                "mae": 0.47715350679287233,
+                "rmse": 0.6119359789297696,
+                "bias": -0.1327448254128631
+              },
+              "optimal_prior_mass": 0.8159104436698245
+            },
+            "absent": {
+              "positions": 2468,
+              "optimal": 2273,
+              "optimal_fraction": 0.9209886547811994,
+              "choices_that_matter": 1746,
+              "optimal_fraction_when_choice_matters": 0.8883161512027491,
+              "exact_wins": 1792,
+              "exact_draws": 372,
+              "unavoidable_losses": 304,
+              "win_to_draw": 75,
+              "win_to_loss": 50,
+              "draw_to_loss": 70,
+              "network_value": {
+                "mae": 0.6011961573222897,
+                "rmse": 0.723892099957972,
+                "bias": -0.3302642932152538
+              },
+              "optimal_prior_mass": 0.8123705553132732
+            }
+          }
+        },
+        "first_errors": {
+          "1 to -1": {
+            "board": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              -1,
+              0,
+              0,
+              0
+            ],
+            "to_play": 1,
+            "ply": 2,
+            "tactic": "no_immediate_threat",
+            "chosen": 0,
+            "action_values": [
+              -1,
+              null,
+              1,
+              0,
+              1,
+              null,
+              0,
+              -1,
+              0
+            ],
+            "optimal_actions": [
+              2,
+              4
+            ],
+            "network_value": 0.44305527210235596,
+            "priors": [
+              0.23514652645864859,
+              0.0,
+              0.18276048987341725,
+              0.06145557571480216,
+              0.16782929615458647,
+              0.0,
+              0.08571971101427932,
+              0.18868854856823997,
+              0.07839985221602613
+            ],
+            "visits": null
+          },
+          "1 to 0": {
+            "board": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -1,
+              0
+            ],
+            "to_play": 1,
+            "ply": 2,
+            "tactic": "no_immediate_threat",
+            "chosen": 6,
+            "action_values": [
+              0,
+              0,
+              -1,
+              -1,
+              1,
+              null,
+              0,
+              null,
+              1
+            ],
+            "optimal_actions": [
+              4,
+              8
+            ],
+            "network_value": 0.46383389830589294,
+            "priors": [
+              0.14678361135062395,
+              0.07915044683240156,
+              0.1809060256413498,
+              0.07950818719261596,
+              0.1548460609151634,
+              0.0,
+              0.19725898715068615,
+              0.0,
+              0.16154668091715918
+            ],
+            "visits": null
+          },
+          "0 to -1": {
+            "board": [
+              -1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "to_play": -1,
+            "ply": 3,
+            "tactic": "no_immediate_threat",
+            "chosen": 8,
+            "action_values": [
+              null,
+              -1,
+              null,
+              null,
+              0,
+              0,
+              -1,
+              -1,
+              -1
+            ],
+            "optimal_actions": [
+              4,
+              5
+            ],
+            "network_value": -0.04729269817471504,
+            "priors": [
+              0.0,
+              0.09448124474428246,
+              0.0,
+              0.0,
+              0.270460901479598,
+              0.02089516366636071,
+              0.11372983882214499,
+              0.1292631244370848,
+              0.37116972685052907
+            ],
+            "visits": null
+          }
+        },
+        "choices_sha256": "efb58475dc97c74cbb577d9154f2893f3d81433f2a496ba275d8f1338a7dc121",
+        "seconds": 0.4321979169999395
+      },
+      "evaluation_seconds": 0.522934499999792
+    },
+    {
+      "iteration": 12,
+      "agent": "neural",
+      "simulations": 64,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 59,
+          "draws": 1,
+          "losses": 0,
+          "score": 0.9916666666666667,
+          "score_95pct_hoeffding": [
+            0.8163365149025844,
+            1
+          ],
+          "relative_elo_from_score": 830.2187845570129,
+          "by_seat": {
+            "first": {
+              "wins": 30,
+              "draws": 0,
+              "losses": 0
+            },
+            "second": {
+              "wins": 29,
+              "draws": 1,
+              "losses": 0
+            }
+          },
+          "mean_moves": 6.116666666666666,
+          "seconds": 0.5080469169997741
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 0,
+          "draws": 51,
+          "losses": 9,
+          "score": 0.425,
+          "score_95pct_hoeffding": [
+            0.24966984823591767,
+            0.6003301517640823
+          ],
+          "relative_elo_from_score": -52.51156585572756,
+          "by_seat": {
+            "first": {
+              "wins": 0,
+              "draws": 30,
+              "losses": 0
+            },
+            "second": {
+              "wins": 0,
+              "draws": 21,
+              "losses": 9
+            }
+          },
+          "mean_moves": 8.7,
+          "seconds": 0.6043739160004407
+        }
+      },
+      "positions": {
+        "agent": "neural",
+        "seed": 90000,
+        "simulations": 64,
+        "overall": {
+          "positions": 4520,
+          "optimal": 4489,
+          "optimal_fraction": 0.993141592920354,
+          "choices_that_matter": 3191,
+          "optimal_fraction_when_choice_matters": 0.9902851770604826,
+          "exact_wins": 2836,
+          "exact_draws": 1052,
+          "unavoidable_losses": 632,
+          "win_to_draw": 17,
+          "win_to_loss": 0,
+          "draw_to_loss": 14,
+          "network_value": {
+            "mae": 0.5448829894270764,
+            "rmse": 0.6753701535485966,
+            "bias": -0.24059395075275253
+          },
+          "optimal_prior_mass": 0.8139776019742555,
+          "search_value": {
+            "mae": 0.05986559944202061,
+            "rmse": 0.111345136248729,
+            "bias": -0.030242203863336984
+          }
+        },
+        "by": {
+          "player": {
+            "X": {
+              "positions": 2423,
+              "optimal": 2406,
+              "optimal_fraction": 0.9929839042509286,
+              "choices_that_matter": 1732,
+              "optimal_fraction_when_choice_matters": 0.9901847575057736,
+              "exact_wins": 1830,
+              "exact_draws": 441,
+              "unavoidable_losses": 152,
+              "win_to_draw": 17,
+              "win_to_loss": 0,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.5024040833378773,
+                "rmse": 0.6226668092037341,
+                "bias": -0.2921387713257507
+              },
+              "optimal_prior_mass": 0.8243352479252881,
+              "search_value": {
+                "mae": 0.05803563107750588,
+                "rmse": 0.12012630709110661,
+                "bias": -0.03284839478952496
+              }
+            },
+            "O": {
+              "positions": 2097,
+              "optimal": 2083,
+              "optimal_fraction": 0.9933237958989032,
+              "choices_that_matter": 1459,
+              "optimal_fraction_when_choice_matters": 0.9904043865661412,
+              "exact_wins": 1006,
+              "exact_draws": 611,
+              "unavoidable_losses": 480,
+              "win_to_draw": 0,
+              "win_to_loss": 0,
+              "draw_to_loss": 14,
+              "network_value": {
+                "mae": 0.593965673954558,
+                "rmse": 0.7315537591513445,
+                "bias": -0.18103596303297445
+              },
+              "optimal_prior_mass": 0.8020097545067546,
+              "search_value": {
+                "mae": 0.06198005502009366,
+                "rmse": 0.10024550973723323,
+                "bias": -0.0272308540234927
+              }
+            }
+          },
+          "stage": {
+            "early_0_2": {
+              "positions": 82,
+              "optimal": 77,
+              "optimal_fraction": 0.9390243902439024,
+              "choices_that_matter": 69,
+              "optimal_fraction_when_choice_matters": 0.927536231884058,
+              "exact_wins": 48,
+              "exact_draws": 34,
+              "unavoidable_losses": 0,
+              "win_to_draw": 3,
+              "win_to_loss": 0,
+              "draw_to_loss": 2,
+              "network_value": {
+                "mae": 0.3780454205655743,
+                "rmse": 0.44324029753239846,
+                "bias": -0.2434797672520778
+              },
+              "optimal_prior_mass": 0.6976836252434367,
+              "search_value": {
+                "mae": 0.2730978907212242,
+                "rmse": 0.35680338049324717,
+                "bias": -0.13620400346423883
+              }
+            },
+            "middle_3_5": {
+              "positions": 2148,
+              "optimal": 2123,
+              "optimal_fraction": 0.9883612662942272,
+              "choices_that_matter": 1594,
+              "optimal_fraction_when_choice_matters": 0.9843161856963614,
+              "exact_wins": 1174,
+              "exact_draws": 538,
+              "unavoidable_losses": 436,
+              "win_to_draw": 13,
+              "win_to_loss": 0,
+              "draw_to_loss": 12,
+              "network_value": {
+                "mae": 0.5622756392261975,
+                "rmse": 0.6878245374959389,
+                "bias": -0.17487096275312192
+              },
+              "optimal_prior_mass": 0.7642584498408189,
+              "search_value": {
+                "mae": 0.08836719089026278,
+                "rmse": 0.13807686758149967,
+                "bias": -0.042558862833262025
+              }
+            },
+            "late_6_8": {
+              "positions": 2290,
+              "optimal": 2289,
+              "optimal_fraction": 0.9995633187772925,
+              "choices_that_matter": 1528,
+              "optimal_fraction_when_choice_matters": 0.9993455497382199,
+              "exact_wins": 1614,
+              "exact_draws": 480,
+              "unavoidable_losses": 196,
+              "win_to_draw": 1,
+              "win_to_loss": 0,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.5345429321686183,
+                "rmse": 0.6704459972562337,
+                "bias": -0.3021382045825612
+              },
+              "optimal_prior_mass": 0.8647779709151083,
+              "search_value": {
+                "mae": 0.025495963496291848,
+                "rmse": 0.04504426236832586,
+                "bias": -0.014895020005401202
+              }
+            }
+          },
+          "tactic": {
+            "no_immediate_threat": {
+              "positions": 678,
+              "optimal": 647,
+              "optimal_fraction": 0.9542772861356932,
+              "choices_that_matter": 467,
+              "optimal_fraction_when_choice_matters": 0.9336188436830835,
+              "exact_wins": 262,
+              "exact_draws": 408,
+              "unavoidable_losses": 8,
+              "win_to_draw": 17,
+              "win_to_loss": 0,
+              "draw_to_loss": 14,
+              "network_value": {
+                "mae": 0.3913376124942837,
+                "rmse": 0.4982238239449423,
+                "bias": -0.17600446739021117
+              },
+              "optimal_prior_mass": 0.6852958885694668,
+              "search_value": {
+                "mae": 0.1476705687562445,
+                "rmse": 0.220446875800651,
+                "bias": -0.07531189842551783
+              }
+            },
+            "opponent_win_in_one": {
+              "positions": 1484,
+              "optimal": 1484,
+              "optimal_fraction": 1.0,
+              "choices_that_matter": 820,
+              "optimal_fraction_when_choice_matters": 1.0,
+              "exact_wins": 216,
+              "exact_draws": 644,
+              "unavoidable_losses": 624,
+              "win_to_draw": 0,
+              "win_to_loss": 0,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.576108584428406,
+                "rmse": 0.7245773383819305,
+                "bias": 0.25232172718034235
+              },
+              "optimal_prior_mass": 0.8094910572971714,
+              "search_value": {
+                "mae": 0.07654060328539129,
+                "rmse": 0.11486262287216999,
+                "bias": -0.019371755892252943
+              }
+            },
+            "win_in_one": {
+              "positions": 2358,
+              "optimal": 2358,
+              "optimal_fraction": 1.0,
+              "choices_that_matter": 1904,
+              "optimal_fraction_when_choice_matters": 1.0,
+              "exact_wins": 2358,
+              "exact_draws": 0,
+              "unavoidable_losses": 0,
+              "win_to_draw": 0,
+              "win_to_loss": 0,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.5693804375095446,
+                "rmse": 0.6874212493501345,
+                "bias": -0.5693804375095446
+              },
+              "optimal_prior_mass": 0.8538012805108296,
+              "search_value": {
+                "mae": 0.02412451593964322,
+                "rmse": 0.03858225467349192,
+                "bias": -0.02412451593964322
+              }
+            }
+          },
+          "exact_value": {
+            "0": {
+              "positions": 1052,
+              "optimal": 1038,
+              "optimal_fraction": 0.9866920152091255,
+              "choices_that_matter": 811,
+              "optimal_fraction_when_choice_matters": 0.9827373612823674,
+              "exact_wins": 0,
+              "exact_draws": 1052,
+              "unavoidable_losses": 0,
+              "win_to_draw": 0,
+              "win_to_loss": 0,
+              "draw_to_loss": 14,
+              "network_value": {
+                "mae": 0.2506292041609911,
+                "rmse": 0.3117360383035518,
+                "bias": 0.022009495861605676
+              },
+              "optimal_prior_mass": 0.7299097038278087,
+              "search_value": {
+                "mae": 0.07318001365186011,
+                "rmse": 0.10912723823598543,
+                "bias": -0.028293611729066317
+              }
+            },
+            "1": {
+              "positions": 2836,
+              "optimal": 2819,
+              "optimal_fraction": 0.9940056417489421,
+              "choices_that_matter": 2380,
+              "optimal_fraction_when_choice_matters": 0.9928571428571429,
+              "exact_wins": 2836,
+              "exact_draws": 0,
+              "unavoidable_losses": 0,
+              "win_to_draw": 17,
+              "win_to_loss": 0,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.5835415790694416,
+                "rmse": 0.6990548109659953,
+                "bias": -0.5835415790694416
+              },
+              "optimal_prior_mass": 0.8037072470016859,
+              "search_value": {
+                "mae": 0.05298607493643895,
+                "rmse": 0.1128235858779127,
+                "bias": -0.05298607493643895
+              }
+            },
+            "-1": {
+              "positions": 632,
+              "optimal": 632,
+              "optimal_fraction": 1.0,
+              "choices_that_matter": 0,
+              "optimal_fraction_when_choice_matters": null,
+              "exact_wins": 0,
+              "exact_draws": 0,
+              "unavoidable_losses": 632,
+              "win_to_draw": 0,
+              "win_to_loss": 0,
+              "draw_to_loss": 0,
+              "network_value": {
+                "mae": 0.8612108721393764,
+                "rmse": 0.9526460958030177,
+                "bias": 0.8612108721393764
+              },
+              "optimal_prior_mass": 1.0,
+              "search_value": {
+                "mae": 0.0685737762601827,
+                "rmse": 0.10827963166116535,
+                "bias": 0.0685737762601827
+              }
+            }
+          },
+          "replay_orbit": {
+            "present": {
+              "positions": 2052,
+              "optimal": 2036,
+              "optimal_fraction": 0.9922027290448343,
+              "choices_that_matter": 1445,
+              "optimal_fraction_when_choice_matters": 0.9889273356401385,
+              "exact_wins": 1044,
+              "exact_draws": 680,
+              "unavoidable_losses": 328,
+              "win_to_draw": 8,
+              "win_to_loss": 0,
+              "draw_to_loss": 8,
+              "network_value": {
+                "mae": 0.47715350679287233,
+                "rmse": 0.6119359789297696,
+                "bias": -0.1327448254128631
+              },
+              "optimal_prior_mass": 0.8159104436698245,
+              "search_value": {
+                "mae": 0.07125946571576576,
+                "rmse": 0.12575791199336267,
+                "bias": -0.03014494282788433
+              }
+            },
+            "absent": {
+              "positions": 2468,
+              "optimal": 2453,
+              "optimal_fraction": 0.9939222042139384,
+              "choices_that_matter": 1746,
+              "optimal_fraction_when_choice_matters": 0.9914089347079038,
+              "exact_wins": 1792,
+              "exact_draws": 372,
+              "unavoidable_losses": 304,
+              "win_to_draw": 9,
+              "win_to_loss": 0,
+              "draw_to_loss": 6,
+              "network_value": {
+                "mae": 0.6011961573222897,
+                "rmse": 0.723892099957972,
+                "bias": -0.3302642932152538
+              },
+              "optimal_prior_mass": 0.8123705553132732,
+              "search_value": {
+                "mae": 0.05039225519820982,
+                "rmse": 0.09775704667566011,
+                "bias": -0.03032307081825953
+              }
+            }
+          }
+        },
+        "first_errors": {
+          "0 to -1": {
+            "board": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "to_play": -1,
+            "ply": 1,
+            "tactic": "no_immediate_threat",
+            "chosen": 2,
+            "action_values": [
+              0,
+              -1,
+              -1,
+              null,
+              0,
+              0,
+              0,
+              -1,
+              -1
+            ],
+            "optimal_actions": [
+              0,
+              4,
+              5,
+              6
+            ],
+            "network_value": -0.07957055419683456,
+            "priors": [
+              0.1685743652625947,
+              0.06285821275205404,
+              0.16152121845272613,
+              0.0,
+              0.19079602179502417,
+              0.07156841494967517,
+              0.16720606817455771,
+              0.08810495712614261,
+              0.08937074148722536
+            ],
+            "visits": [
+              11,
+              1,
+              20,
+              0,
+              10,
+              1,
+              10,
+              1,
+              10
+            ]
+          },
+          "1 to 0": {
+            "board": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              -1
+            ],
+            "to_play": 1,
+            "ply": 2,
+            "tactic": "no_immediate_threat",
+            "chosen": 4,
+            "action_values": [
+              -1,
+              -1,
+              0,
+              null,
+              0,
+              -1,
+              1,
+              -1,
+              null
+            ],
+            "optimal_actions": [
+              6
+            ],
+            "network_value": 0.25266414880752563,
+            "priors": [
+              0.3085587342413782,
+              0.044538841058752165,
+              0.08840179755705989,
+              0.0,
+              0.20834556449995115,
+              0.12987154250567995,
+              0.16773303310408338,
+              0.05255048703309531,
+              0.0
+            ],
+            "visits": [
+              4,
+              1,
+              6,
+              0,
+              36,
+              3,
+              13,
+              1,
+              0
+            ]
+          }
+        },
+        "choices_sha256": "f1bca5986d8516299a881b53a2099ae61a95d30a8c90fab31ebe83310fea3f66",
+        "seconds": 1.7877002920004088
+      },
+      "evaluation_seconds": 2.9013910829999077
+    }
+  ],
+  "replay_partition_iteration": 12
+}

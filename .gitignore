@@ -9,3 +9,4 @@ dist/
 runs/
 notebook_output/
 *.tmp
+/mini-alphazero.zip

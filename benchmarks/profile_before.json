@@ -1,0 +1,160 @@
+{
+  "python": "3.12.16",
+  "torch": "2.6.0",
+  "numpy": "2.5.5",
+  "threads": 1,
+  "runs": [
+    {
+      "game": "tictactoe",
+      "seed": 23,
+      "simulations": 32,
+      "games": 4,
+      "positions": 31,
+      "target_sha256": "a31cb24d58d0e79bde2958ba807caacb6eab3c9030a812fcd4f6892ed54687e5",
+      "seconds": [
+        0.05906341599984444,
+        0.05916204100049072,
+        0.059669041999768524
+      ],
+      "positions_per_second": 523.9846272332436,
+      "profile_top_cumulative": [
+        [
+          "network.py.__call__",
+          701,
+          0.0611
+        ],
+        [
+          "tictactoe.py.next_state",
+          3460,
+          0.0438
+        ],
+        [
+          "tictactoe.py.legal_actions",
+          4601,
+          0.0433
+        ],
+        [
+          "mcts.py.select",
+          1842,
+          0.0332
+        ],
+        [
+          "network.py.forward",
+          440,
+          0.0182
+        ],
+        [
+          "base.py.encode",
+          440,
+          0.0042
+        ],
+        [
+          "tictactoe.py.<genexpr>",
+          29590,
+          0.0024
+        ],
+        [
+          "tictactoe.py.terminal_value",
+          5690,
+          0.0023
+        ],
+        [
+          "mcts.py.mean_value",
+          9367,
+          0.001
+        ],
+        [
+          "mcts.py.expand",
+          326,
+          0.0006
+        ],
+        [
+          "network.py.__init__",
+          1,
+          0.0006
+        ],
+        [
+          "mcts.py.visit_policy",
+          31,
+          0.0005
+        ]
+      ]
+    },
+    {
+      "game": "othello6",
+      "seed": 23,
+      "simulations": 32,
+      "games": 4,
+      "positions": 132,
+      "target_sha256": "5788d732a29fb7d6c7e38d144b353057ebd862c1aa715f62921cc45e8307db12",
+      "seconds": [
+        0.5569342090002465,
+        0.553012540999589,
+        0.5545435829999406
+      ],
+      "positions_per_second": 238.0335902291275,
+      "profile_top_cumulative": [
+        [
+          "network.py.__call__",
+          3801,
+          0.4326
+        ],
+        [
+          "othello.py.flips",
+          188723,
+          0.3452
+        ],
+        [
+          "othello.py.placements",
+          11742,
+          0.3414
+        ],
+        [
+          "othello.py.<genexpr>",
+          70232,
+          0.329
+        ],
+        [
+          "othello.py.legal_actions",
+          6350,
+          0.211
+        ],
+        [
+          "mcts.py.select",
+          8928,
+          0.164
+        ],
+        [
+          "othello.py.terminal_value",
+          4624,
+          0.1347
+        ],
+        [
+          "network.py.forward",
+          2487,
+          0.1052
+        ],
+        [
+          "othello.py.next_state",
+          21305,
+          0.076
+        ],
+        [
+          "base.py.encode",
+          2487,
+          0.0254
+        ],
+        [
+          "mcts.py.mean_value",
+          43981,
+          0.0046
+        ],
+        [
+          "mcts.py.visit_policy",
+          132,
+          0.0023
+        ]
+      ]
+    }
+  ]
+}

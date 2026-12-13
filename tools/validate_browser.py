@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from mini_alphazero.web.server import Handler,Laboratory
+from play import bundled_models
 
 
 def main():
@@ -21,7 +22,7 @@ def main():
     parser.add_argument('--screenshots',type=Path)
     args=parser.parse_args()
     torch.set_num_threads(1)
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,lab=Laboratory([ROOT/'checkpoints/tictactoe.pt'])))
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,lab=Laboratory(bundled_models().values())))
     thread=Thread(target=server.serve_forever,daemon=True);thread.start()
     base=f'http://127.0.0.1:{server.server_port}'
     checks=[];errors=[];external=[]
@@ -75,12 +76,18 @@ def main():
             for name,size in [('othello6',6),('othello8',8)]:
                 page.locator('#game').select_option(name)
                 page.wait_for_function(f"document.querySelectorAll('#board button').length === {size*size}")
-                assert page.locator('#agent option[value=neural]').evaluate('(option) => option.disabled')
+                disabled = page.locator('#agent option[value=neural]').evaluate('(option) => option.disabled')
+                assert disabled == (size == 8)
+                if size == 6:
+                    page.locator('#agent').select_option('neural')
+                    page.wait_for_function("document.querySelector('#status').textContent === 'Your turn.'")
                 assert page.locator('#board button.legal').count()==4
                 page.locator('#board button.legal').first.click()
                 page.wait_for_function("document.querySelector('#move-count').textContent === '2 moves played'")
                 assert page.locator('#board .disc').count()==6
-            checks.append('6x6 and 8x8 Othello legal moves and flips; missing models visibly disabled')
+                if size == 6:
+                    assert page.locator('#visits').inner_text() == '64'
+            checks.append('Trained 6x6 Othello neural reply and visits, 8x8 flips and unavailable model control')
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             if args.screenshots:page.screenshot(path=str(args.screenshots/'mobile.png'),full_page=True)

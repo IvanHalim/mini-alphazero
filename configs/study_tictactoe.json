@@ -1,0 +1,13 @@
+{
+  "training_config": "tictactoe.json",
+  "seeds": [7, 19, 41],
+  "milestones": [0, 4, 8, 12],
+  "variants": ["standard", "no_noise", "no_symmetry"],
+  "budgets": [0, 16, 64],
+  "intermediate_budgets": [0, 16],
+  "opponents": ["random", "minimax"],
+  "opponent_depth": 3,
+  "evaluation_games": 60,
+  "match_seed": 60000,
+  "position_seed": 90000
+}

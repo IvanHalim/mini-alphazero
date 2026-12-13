@@ -11,6 +11,15 @@ class RandomAgent:
         return int(self.rng.choice(self.game.legal_actions(state)))
 
 
+@lru_cache(maxsize=10000)
+def exact_value(game, state):
+    """Fixed rules determine the score. Agents with different tie seeds can share it."""
+    value = game.terminal_value(state)
+    if value is not None:
+        return value
+    return max(-exact_value(game, game.next_state(state, a)) for a in game.legal_actions(state))
+
+
 class MinimaxAgent:
     """Exact Tic-Tac-Toe; depth-limited alpha-beta with a heuristic for Othello."""
     def __init__(self, game, depth=3, seed=0):
@@ -19,12 +28,8 @@ class MinimaxAgent:
         self.game, self.depth = game, depth
         self.rng = np.random.default_rng(seed)
 
-    @lru_cache(maxsize=10000)
     def exact(self, state):
-        value = self.game.terminal_value(state)
-        if value is not None:
-            return value
-        return max(-self.exact(self.game.next_state(state, a)) for a in self.game.legal_actions(state))
+        return exact_value(self.game, state)
 
     def heuristic(self, state):
         n = self.game.size

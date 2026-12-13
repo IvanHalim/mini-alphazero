@@ -1,0 +1,560 @@
+{
+  "games": 100,
+  "seed": 60000,
+  "wins": 25,
+  "draws": 0,
+  "losses": 75,
+  "score": 0.25,
+  "score_95pct_hoeffding": [
+    0.057935441736015836,
+    0.44206455826398416
+  ],
+  "relative_elo_from_score": -190.84850188786498,
+  "by_seat": {
+    "first": {
+      "wins": 11,
+      "draws": 0,
+      "losses": 39
+    },
+    "second": {
+      "wins": 14,
+      "draws": 0,
+      "losses": 36
+    }
+  },
+  "mean_moves": 32.53,
+  "opening_plies": 4,
+  "opening_seed": 71000,
+  "opening_pairs": [
+    {
+      "moves": [
+        8,
+        9,
+        10,
+        3
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        8,
+        9,
+        10,
+        19
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        26,
+        7,
+        23
+      ],
+      "first": 1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        26,
+        13,
+        16
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        9,
+        4,
+        3
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        27,
+        26,
+        25,
+        16
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        26,
+        25,
+        32
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        16,
+        8,
+        28
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        19,
+        25,
+        18
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        26,
+        25,
+        32
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        9,
+        10,
+        19
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        28,
+        34,
+        23
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        19,
+        28,
+        22
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        26,
+        19,
+        12
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        16,
+        10,
+        28
+      ],
+      "first": 1,
+      "second": 1
+    },
+    {
+      "moves": [
+        22,
+        26,
+        13,
+        23
+      ],
+      "first": 1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        28,
+        8,
+        9
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        13,
+        19,
+        24,
+        7
+      ],
+      "first": 1,
+      "second": -1
+    },
+    {
+      "moves": [
+        8,
+        9,
+        22,
+        27
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        22,
+        28,
+        34,
+        19
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        27,
+        28,
+        13,
+        26
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        8,
+        9,
+        22,
+        7
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        28,
+        13,
+        33
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        7,
+        8,
+        9
+      ],
+      "first": 1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        19,
+        28,
+        9
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        8,
+        19,
+        27,
+        10
+      ],
+      "first": 1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        7,
+        22,
+        28
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        16,
+        10,
+        17
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        8,
+        7,
+        6,
+        19
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        22,
+        28,
+        13,
+        9
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        9,
+        10,
+        7
+      ],
+      "first": 1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        28,
+        13,
+        7
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        28,
+        22,
+        16
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        28,
+        8,
+        7
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        16,
+        11,
+        26
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        16,
+        10,
+        28
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        8,
+        9,
+        28,
+        19
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        8,
+        9,
+        28,
+        13
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        8,
+        7,
+        13,
+        19
+      ],
+      "first": 1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        28,
+        8,
+        9
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        8,
+        19,
+        27,
+        2
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        28,
+        22,
+        16
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        27,
+        26,
+        19,
+        24
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        19,
+        25,
+        18
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        8,
+        7,
+        27,
+        26
+      ],
+      "first": 1,
+      "second": 1
+    },
+    {
+      "moves": [
+        22,
+        16,
+        9,
+        4
+      ],
+      "first": -1,
+      "second": -1
+    },
+    {
+      "moves": [
+        22,
+        16,
+        7,
+        26
+      ],
+      "first": 1,
+      "second": 1
+    },
+    {
+      "moves": [
+        27,
+        16,
+        10,
+        4
+      ],
+      "first": 1,
+      "second": -1
+    },
+    {
+      "moves": [
+        13,
+        19,
+        27,
+        9
+      ],
+      "first": -1,
+      "second": 1
+    },
+    {
+      "moves": [
+        13,
+        19,
+        27,
+        7
+      ],
+      "first": -1,
+      "second": -1
+    }
+  ],
+  "total_passes": 143,
+  "games_with_pass": 55,
+  "game": "othello6",
+  "agent": "neural",
+  "opponent": "minimax",
+  "simulations": 24,
+  "candidate_simulations": 24,
+  "opponent_simulations": 0,
+  "checkpoint": "evidence/othello6/standard/seed-7/model-012.pt",
+  "metadata": {
+    "iterations": 12,
+    "config": {
+      "game": "othello6",
+      "hidden": 128,
+      "games_per_iteration": 16,
+      "simulations": 48,
+      "steps_per_iteration": 80,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "buffer_size": 12000,
+      "temperature_moves": 12,
+      "noise_fraction": 0.25,
+      "dirichlet_alpha": 0.3,
+      "augment": true,
+      "seed": 7
+    },
+    "trained_by": "self-play"
+  },
+  "opponent_depth": 2
+}

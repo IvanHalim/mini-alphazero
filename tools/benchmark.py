@@ -48,7 +48,7 @@ def main():
                            'Evaluation seeds differ from training. No evaluation outcomes used for gradients.',
                            'Same simulation budget is not the same time/compute budget.',
                            'Relative Elo is descriptive per matchup, not a calibrated rating.',
-                           'Othello supports the pipeline but has no strength-trained supplied checkpoint.']}
+                           'This starter benchmark covers Tic-Tac-Toe only.']}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,indent=2)+'\n')
 

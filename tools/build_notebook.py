@@ -1,5 +1,6 @@
 """Build a self-contained lesson from the project's actual, readable definitions."""
 import ast
+import argparse
 import json
 from pathlib import Path
 import textwrap
@@ -185,7 +186,7 @@ The same agent also contains depth-limited alpha-beta search for Othello, with a
 corners/mobility/disc heuristic. That heuristic belongs **only to the comparison agent**;
 the self-play learner does not use it. The Othello baseline is not claimed to be perfect.
 ''')
-code(definitions('agents/baselines','RandomAgent','MinimaxAgent'))
+code(definitions('agents/baselines','RandomAgent','exact_value','MinimaxAgent'))
 code('''
 oracle = MinimaxAgent(game)
 print('Exact opening value:', oracle.exact(game.initial_state()))
@@ -241,6 +242,55 @@ Read `select`, then the loop in `search`. The remainder validates inputs and pac
 root statistics. Dirichlet root noise is implemented here but disabled for normal play.
 ''')
 code(definitions('agents/mcts','MCTS'))
+markdown('''
+### Work through one PUCT simulation
+
+O is to move on `X X . / O . X / . O .`. For this arithmetic exercise give actions 2 and 8
+priors of ¾ and ¼. The other legal edges have zero prior and zero visits. O has searched this
+root nine times. The X-to-move children have (visits, value sum) of (6, +1.5) and (3, −1.5).
+
+**Exercise.** Which edge does the next simulation follow with $c=1.5$? Which action would the
+agent play if evaluation stopped now? Compute the two exploration bonuses and the two parent Qs.
+''')
+code('''
+trace = State((1, 1, 0, -1, 0, 1, 0, -1, 0), -1)
+root = Node(trace, visits=9, value_sum=0.)
+a = Node(game.next_state(trace, 2), prior=.75, visits=6, value_sum=1.5)
+b = Node(game.next_state(trace, 8), prior=.25, visits=3, value_sum=-1.5)
+root.children = {2: a, 8: b}
+for move in (4, 6):
+    root.children[move] = Node(game.next_state(trace, move), prior=0.)
+for action, child in root.children.items():
+    q = -child.mean_value
+    bonus = 1.5 * child.prior * math.sqrt(root.visits) / (1 + child.visits)
+    print(f'Action {action}: parent Q {q:+.3f}, bonus {bonus:.3f}, score {q + bonus:.3f}')
+assert MCTS(game, None).select(root) is b       # 0.78125 beats about 0.23214
+assert max(root.children, key=lambda m: root.children[m].visits) == 2
+
+# Suppose X now takes 2 in branch B. O is to move on a finished board.
+leaf = Node(game.next_state(b.state, 2))
+v = game.terminal_value(leaf.state)
+assert v == -1 and leaf.state.to_play == -1
+for node in (leaf, b, root):
+    node.visits += 1
+    node.value_sum += v
+    v = -v
+assert (leaf.value_sum, b.value_sum, root.value_sum) == (-1., -.5, -1.)
+assert -b.mean_value == .125
+counts = np.zeros(9, dtype=int)
+for action, node in root.children.items():
+    counts[action] = node.visits
+target = visit_policy(counts, tuple(root.children), 1., rng)
+np.testing.assert_allclose(target[[2, 8]], [.6, .4])
+assert int(visit_policy(counts, tuple(root.children), 0., rng).argmax()) == 2
+print('Training target:', target, '| Greedy evaluation move: 2')
+''')
+markdown('''
+Search followed 8 to gather information. X's winning reply reduced O's estimate of that
+edge from +0.5 to +0.125. The visit target still assigns 40% to action 8. In early self-play
+O can sample that action. In late self-play O chooses 2 and stores the same target. At
+evaluation the tree starts with its original network priors and uses greedy visit selection.
+''')
 code('''
 rollout_rng = np.random.default_rng(10)
 uct = MCTS(game, RolloutEvaluator(game, rollout_rng), simulations=128,
@@ -347,13 +397,32 @@ for previous, current in zip(episode, episode[1:]):
 assert all(np.isclose(sum(e.policy), 1) for e in episode)
 ''')
 markdown('''
+**Exercise.** Follow the actual moves 0, 3, 1, 4, 2 from the empty board. Assign a label to
+each of the five states collected before taking an action. Repeat for a nine-ply draw.
+The learner can assign these labels only after seeing the terminal board.
+''')
+code('''
+for moves, expected in [([0, 3, 1, 4, 2], [1, -1, 1, -1, 1]),
+                        ([0, 1, 2, 4, 3, 5, 7, 6, 8], [0] * 9)]:
+    s, players = game.initial_state(), []
+    for action in moves:
+        players.append(s.to_play)
+        s = game.next_state(s, action)
+    winner = game.terminal_value(s) * s.to_play
+    labels = [int(winner * p) for p in players]
+    assert labels == expected
+    print('Moves', moves, 'give value targets', labels)
+''')
+markdown('''
 ## 12. Reuse experience and respect symmetry
 
 A replay buffer mixes earlier and recent positions. Each training batch samples from it
 with replacement. A bounded buffer eventually drops older examples, whose search policies
 came from earlier networks.
 
-Tic-Tac-Toe and Othello are invariant under board rotations and reflections. We transform
+Tic-Tac-Toe and Othello continuation rules are invariant under board rotations and reflections.
+Some transforms rotate the colors of the standard Othello opening into a different arrangement.
+The transformed position still obeys the same capture and scoring rules. We transform
 both the occupancy planes **and the spatial policy target** together. The value stays the
 same; an Othello pass is still a pass. This is an educational augmentation choice for these
 games, not a claim that every game supports the same symmetries.
@@ -384,6 +453,29 @@ parameters with `step()`. A useful diagnostic is whether a fixed tiny batch can 
 the test suite checks this independently of self-play.
 ''')
 code(definitions('training/trainer','training_step'))
+markdown('''
+**Exercise.** Consider a three-action policy head with logits $(\\log 2,0,0)$, visit counts
+$(3,1,0)$ and an occupied third square. The value head predicts −0.25 and its target is −1.
+Compute both losses and the gradient on the illegal logit. For inference, also compute the
+prior after masking that third square.
+''')
+code('''
+tiny_logits = torch.tensor([math.log(2), 0., 0.], requires_grad=True)
+tiny_v = torch.tensor(-.25, requires_grad=True)
+tiny_pi = torch.tensor([.75, .25, 0.])
+probabilities = tiny_logits.softmax(0)
+terms = -tiny_pi * tiny_logits.log_softmax(0)
+mse = (tiny_v - (-1.)) ** 2
+(terms.sum() + mse).backward()
+np.testing.assert_allclose(probabilities.detach(), [.5, .25, .25])
+np.testing.assert_allclose(terms.sum().item(), .75 * math.log(2) + .25 * math.log(4))
+assert mse.item() == .5625 and tiny_v.grad.item() == 1.5
+np.testing.assert_allclose(tiny_logits.grad, [-.25, 0., .25])
+np.testing.assert_allclose(tiny_logits[:2].softmax(0).detach(), [2/3, 1/3])
+print('Policy contributions:', terms.detach().numpy(), '| CE:', terms.sum().item())
+print('Value squared error:', mse.item(), '| Total data loss:', (terms.sum() + mse).item())
+print('Gradient on logits:', tiny_logits.grad.numpy())
+''')
 markdown('''
 ## 14. Save models and resume full training
 
@@ -487,6 +579,74 @@ ax.invert_yaxis()
 show_figure(fig, '04_evaluation')
 ''')
 markdown('''
+### Find a mistake an opponent might never expose
+
+Represent X and O as two nine-bit integers. A winning mask must be completely contained in
+one player's mask. Stop at the first win or full board. For each free square save the negative
+of the child's exact value. Taking the maximum assigns the mover's value to the parent.
+The implementation below only converts its masks into a `State` when it has a solved position.
+
+Give each distinct, reachable, unfinished board one vote, including rotated versions. Credit
+every move with the highest attainable outcome. On a forced loss every legal action has value
+−1. The exact value is the outcome under optimal continuation. A self-play label records the
+outcome of the continuation the agents actually played.
+''')
+code(definitions('evaluation/exact','SolvedPosition','has_line','solved_positions'))
+code('''
+positions = solved_positions()
+assert len(positions) == 4520 and positions[0].optimal_actions == tuple(range(9))
+assert sum(p.value == -1 for p in positions) == 632
+
+def examine_policy(model):
+    predictor = NeuralEvaluator(game, model)
+    rows, errors = [], []
+    for p in positions:
+        decision = PolicyAgent(predictor, np.random.default_rng([90000, p.key])).choose(p.state)
+        prediction = predictor(p.state)[1]
+        chosen_value = p.action_values[decision]
+        rows.append((p.ply, chosen_value == p.value, abs(prediction - p.value)))
+        if chosen_value < p.value:
+            errors.append((p, decision))
+    return np.array(rows), errors
+
+before, old_errors = examine_policy(untrained_model)
+after, new_errors = examine_policy(trained_model)
+for label, data, errors in [('Before', before, old_errors), ('After', after, new_errors)]:
+    changes = {(v, w): sum(p.value == v and p.action_values[a] == w for p, a in errors)
+               for v, w in [(1, 0), (1, -1), (0, -1)]}
+    assert sum(changes.values()) == len(errors)
+    print(label, 'optimal decisions', int(data[:, 1].sum()), '/ 4520',
+          '| value MAE', round(data[:, 2].mean(), 3), '| downgrades', changes)
+''')
+markdown('''
+**Exercise.** Look for a drawable board where the trained policy loses against perfect
+continuation. Identify every safe square. Predict whether a 64-simulation tree will repair the
+error. The next cell takes the first such board in the fixed enumeration, prints its exact
+action values, and runs a fresh tree. Compare the network's ranking with the visits and
+the outcome attached to the most-visited action.
+''')
+code('''
+p, action = next(((p, a) for p, a in new_errors if p.value == 0),
+                 new_errors[0] if new_errors else (positions[0], 0))
+inspection = MCTS(game, NeuralEvaluator(game, trained_model), 64,
+                  rng=np.random.default_rng([90000, p.key])).search(p.state)
+searched = int(inspection.policy.argmax())
+print('Board', p.state.board, '| player', p.state.to_play, '| optimal moves', p.optimal_actions)
+print('Exact action values', p.action_values, '| policy chose', action, '| search chose', searched,
+      '| outcome after searched action', p.action_values[searched])
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.1), layout='constrained')
+draw_board(game, p.state, axes[0], 'Position under inspection')
+axes[1].bar(np.arange(9)-.18, inspection.priors, .36, label='Prior')
+axes[1].bar(np.arange(9)+.18, inspection.visits/64, .36, label='Visit share')
+axes[1].set(xlabel='Action', ylabel='Probability', title='Same weights, 64 simulations')
+axes[1].legend()
+for data, label in [(before, 'Before'), (after, 'After')]:
+    axes[2].plot(range(9), [data[data[:, 0] == ply, 1].mean() for ply in range(9)], 'o-', label=label)
+axes[2].set(xlabel='Ply', ylabel='Optimal fraction', ylim=(0, 1.05), title='Network-only decisions')
+axes[2].legend()
+show_figure(fig, '06_exact_diagnostics')
+''')
+markdown('''
 **Read this carefully:** comparisons within the same opponent are useful; scores against
 different opponents are not directly interchangeable. Search strength and network strength
 are separate. The notebook's small evaluation may be inconclusive, and a short run need not
@@ -583,7 +743,10 @@ markdown('''
 
 One small training iteration below checks that the policy's extra pass slot, longer games,
 outcome labels and optimizer work together. **This is a smoke test, not a strong Othello model.**
-Two games cannot establish useful playing strength.
+Two games exercise the pipeline. The companion study trained three 6×6 models for 192 games
+each. At 24 simulations their final scores against random were 0.900, 0.900 and 0.875.
+Against depth-2 minimax from the standard opening the same checkpoints scored 0.350, 0 and 0.
+Each matchup used 30 games in each seat. The improvement report includes paired random openings.
 
 For a longer experiment, use `configs/othello6.json` with the project CLI, compare against
 depth-limited minimax, then consider 8×8. Both boards are tested in the source test suite.
@@ -615,6 +778,7 @@ code('''
 try:
     from mini_alphazero.games import TicTacToe as PackageTicTacToe
     from mini_alphazero.models import load_model as package_load_model
+    from mini_alphazero.factory import make_agent as package_agent
 except ModuleNotFoundError:
     print('Standalone notebook: all core definitions were built here.')
 else:
@@ -625,7 +789,13 @@ else:
     with torch.inference_mode():
         for ours, packaged in zip(loaded_model(x), package_model(x)):
             torch.testing.assert_close(ours, packaged)
-    print('Package cross-check passed: rules and loaded predictions agree.')
+    pkg_search = package_agent(package_game, 'neural', 34, 32, package_model)
+    ours = MCTS(game, NeuralEvaluator(game, loaded_model), 32, seed=34).search(tactic)
+    from mini_alphazero.games import State as PackageState
+    theirs = pkg_search.search(PackageState(tactic.board, tactic.to_play))
+    np.testing.assert_array_equal(ours.visits, theirs.visits)
+    np.testing.assert_allclose(ours.q_values, theirs.q_values)
+    print('Package cross-check passed: rules, predictions, seeded visits and Q agree.')
 ''')
 markdown('''
 ## 22. Experiments worth doing next
@@ -662,5 +832,14 @@ training scale, resignation logic or any claim of superhuman play.
 notebook={'cells':cells,'metadata':{'kernelspec':{'display_name':'Python 3 (ipykernel)',
             'language':'python','name':'python3'},'language_info':{'name':'python','version':'3.10'},
             'mini_alphazero':{'version':'0.1.0','self_contained':True}},'nbformat':4,'nbformat_minor':5}
-(ROOT/'Build_Mini_AlphaZero_Step_by_Step.ipynb').write_text(json.dumps(notebook,indent=1,ensure_ascii=False)+'\n')
-print('Built',len(cells),'cells:',sum(c['cell_type']=='code' for c in cells),'code cells')
+path = ROOT / 'Build_Mini_AlphaZero_Step_by_Step.ipynb'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--check', action='store_true', help='Verify all saved lesson sources against the generator')
+if parser.parse_args().check:
+    saved = json.loads(path.read_text())['cells']
+    if [(c['cell_type'], c['source']) for c in saved] != [(c['cell_type'], c['source']) for c in cells]:
+        raise SystemExit('Lesson sources differ. Regenerate and execute the notebook.')
+    print('All generated lesson definitions and exercises match the saved notebook.')
+else:
+    path.write_text(json.dumps(notebook,indent=1,ensure_ascii=False)+'\n')
+    print('Built',len(cells),'cells:',sum(c['cell_type']=='code' for c in cells),'code cells')

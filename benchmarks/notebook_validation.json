@@ -2,27 +2,27 @@
   {
     "mode": "project",
     "status": "passed",
-    "code_cells": 38,
+    "code_cells": 44,
     "project_imports": "enabled",
-    "explanation_cells": 29,
-    "svg_outputs": 5,
+    "explanation_cells": 35,
+    "svg_outputs": 6,
     "widget_callbacks": "move, inspect and reset passed",
     "schema_validation": "passed",
-    "seconds": 12.42,
-    "python": "3.12.14",
+    "seconds": 5.4,
+    "python": "3.12.16",
     "execution": "Fresh IPython process; Jupyter server/kernel transport not tested"
   },
   {
     "mode": "standalone",
     "status": "passed",
-    "code_cells": 38,
+    "code_cells": 44,
     "project_imports": "blocked",
-    "explanation_cells": 29,
-    "svg_outputs": 5,
+    "explanation_cells": 35,
+    "svg_outputs": 6,
     "widget_callbacks": "move, inspect and reset passed",
     "schema_validation": "passed",
-    "seconds": 12.64,
-    "python": "3.12.14",
+    "seconds": 5.37,
+    "python": "3.12.16",
     "execution": "Fresh IPython process; Jupyter server/kernel transport not tested"
   }
 ]

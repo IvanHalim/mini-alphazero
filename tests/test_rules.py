@@ -58,20 +58,45 @@ def test_othello_forced_pass_and_terminal_perspectives(size):
     assert game.legal_actions(finished) == ()
 
 
-def test_othello_ends_when_neither_player_can_move_with_empty_squares():
-    game=Othello(6)
-    state=State((1,)*35+(0,),-1)
+@pytest.mark.parametrize("size", [6, 8])
+def test_othello_ends_when_neither_player_can_move_with_empty_squares(size):
+    game = Othello(size)
+    state = State((1,) * (size * size - 1) + (0,), -1)
     assert game.terminal_value(state) == -1
     assert game.legal_actions(state) == ()
-    with pytest.raises(ValueError): game.next_state(state,36)
+    with pytest.raises(ValueError): game.next_state(state,game.pass_action)
 
 
-def test_othello_draw_and_no_edge_wrap():
-    game=Othello(6)
-    assert game.terminal_value(State((1,)*18+(-1,)*18)) == 0
-    board=[0]*36
-    board[5],board[6]=1,-1
-    assert game.flips(State(tuple(board)),7) == ()
+@pytest.mark.parametrize("size", [6, 8])
+def test_othello_draw_and_no_edge_wrap(size):
+    game = Othello(size)
+    half = size * size // 2
+    assert game.terminal_value(State((1,) * half + (-1,) * half)) == 0
+    board = [0] * (size * size)
+    board[size-1], board[size] = 1, -1
+    assert game.flips(State(tuple(board)), size+1) == ()
+
+
+@pytest.mark.parametrize("size", [6, 8])
+@pytest.mark.parametrize("player", [1, -1])
+def test_othello_one_move_captures_eight_independent_rays(size, player):
+    game = Othello(size)
+    r = c = size // 2
+    board = [0] * (size * size)
+    expected = set()
+    for dr in (-1, 0, 1):
+        for dc in (-1, 0, 1):
+            if (dr, dc) != (0, 0):
+                near = (r + dr) * size + c + dc
+                far = (r + 2 * dr) * size + c + 2 * dc
+                board[near], board[far] = -player, player
+                expected.add(near)
+    s = State(tuple(board), player)
+    action = r * size + c
+    assert set(game.flips(s, action)) == expected
+    child = game.next_state(s, action)
+    assert child.board.count(player) == 17 and child.board.count(-player) == 0
+    assert child.to_play == -player and game.terminal_value(child) == -1
 
 
 @pytest.mark.parametrize("size", [6,8])

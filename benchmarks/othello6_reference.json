@@ -1,0 +1,178 @@
+{
+  "reference_revision": "cf9a8e1",
+  "training_config": "configs/othello6.json",
+  "seed": 7,
+  "iterations": 12,
+  "history": [
+    {
+      "iteration": 1,
+      "positions": 524,
+      "buffer_size": 524,
+      "policy_loss": 3.4786874681711195,
+      "value_loss": 0.8780095688998699,
+      "first_wins": 9,
+      "draws": 0,
+      "second_wins": 7
+    },
+    {
+      "iteration": 2,
+      "positions": 517,
+      "buffer_size": 1041,
+      "policy_loss": 3.1725460082292556,
+      "value_loss": 0.7084145545959473,
+      "first_wins": 6,
+      "draws": 1,
+      "second_wins": 9
+    },
+    {
+      "iteration": 3,
+      "positions": 517,
+      "buffer_size": 1558,
+      "policy_loss": 2.9402263343334196,
+      "value_loss": 0.706907095387578,
+      "first_wins": 8,
+      "draws": 1,
+      "second_wins": 7
+    },
+    {
+      "iteration": 4,
+      "positions": 517,
+      "buffer_size": 2075,
+      "policy_loss": 2.807627734541893,
+      "value_loss": 0.7011593490839004,
+      "first_wins": 4,
+      "draws": 1,
+      "second_wins": 11
+    },
+    {
+      "iteration": 5,
+      "positions": 520,
+      "buffer_size": 2595,
+      "policy_loss": 2.6940138578414916,
+      "value_loss": 0.6776324205100537,
+      "first_wins": 6,
+      "draws": 2,
+      "second_wins": 8
+    },
+    {
+      "iteration": 6,
+      "positions": 518,
+      "buffer_size": 3113,
+      "policy_loss": 2.591786357760429,
+      "value_loss": 0.6890790402889252,
+      "first_wins": 6,
+      "draws": 1,
+      "second_wins": 9
+    },
+    {
+      "iteration": 7,
+      "positions": 520,
+      "buffer_size": 3633,
+      "policy_loss": 2.495977905392647,
+      "value_loss": 0.731334463506937,
+      "first_wins": 7,
+      "draws": 0,
+      "second_wins": 9
+    },
+    {
+      "iteration": 8,
+      "positions": 519,
+      "buffer_size": 4152,
+      "policy_loss": 2.43460633456707,
+      "value_loss": 0.7799906030297279,
+      "first_wins": 12,
+      "draws": 0,
+      "second_wins": 4
+    },
+    {
+      "iteration": 9,
+      "positions": 517,
+      "buffer_size": 4669,
+      "policy_loss": 2.3592647880315782,
+      "value_loss": 0.78003880828619,
+      "first_wins": 5,
+      "draws": 0,
+      "second_wins": 11
+    },
+    {
+      "iteration": 10,
+      "positions": 519,
+      "buffer_size": 5188,
+      "policy_loss": 2.3079605281352995,
+      "value_loss": 0.7819537952542305,
+      "first_wins": 7,
+      "draws": 1,
+      "second_wins": 8
+    },
+    {
+      "iteration": 11,
+      "positions": 520,
+      "buffer_size": 5708,
+      "policy_loss": 2.24132219851017,
+      "value_loss": 0.756028987467289,
+      "first_wins": 10,
+      "draws": 0,
+      "second_wins": 6
+    },
+    {
+      "iteration": 12,
+      "positions": 519,
+      "buffer_size": 6227,
+      "policy_loss": 2.176700946688652,
+      "value_loss": 0.7670630179345608,
+      "first_wins": 7,
+      "draws": 0,
+      "second_wins": 9
+    }
+  ],
+  "history_equal": true,
+  "all_model_tensors_bit_equal": true,
+  "reference_matches": [
+    {
+      "agent": "neural",
+      "opponent": "random",
+      "simulations": 24,
+      "seed": 60000,
+      "games": 60,
+      "wins": 53,
+      "draws": 2,
+      "losses": 5,
+      "by_seat": {
+        "first": {
+          "wins": 28,
+          "draws": 1,
+          "losses": 1
+        },
+        "second": {
+          "wins": 25,
+          "draws": 1,
+          "losses": 4
+        }
+      },
+      "mean_moves": 32.333333333333336
+    },
+    {
+      "agent": "neural",
+      "opponent": "minimax",
+      "simulations": 64,
+      "seed": 10000,
+      "games": 40,
+      "wins": 9,
+      "draws": 0,
+      "losses": 31,
+      "by_seat": {
+        "first": {
+          "wins": 9,
+          "draws": 0,
+          "losses": 11
+        },
+        "second": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 20
+        }
+      },
+      "mean_moves": 33.625
+    }
+  ]
+}
