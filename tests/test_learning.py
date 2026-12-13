@@ -69,6 +69,12 @@ def test_resume_matches_uninterrupted_training(tmp_path):
     resumed=Trainer.resume(tmp_path/'resume.pt');resumed.run(1,verbose=False)
     assert full.history==resumed.history
     assert list(full.buffer)==list(resumed.buffer)
+    assert full.rng.bit_generator.state == resumed.rng.bit_generator.state
+    expected_opt, resumed_opt = full.optimizer.state_dict(), resumed.optimizer.state_dict()
+    assert expected_opt["param_groups"] == resumed_opt["param_groups"]
+    for index, state in expected_opt["state"].items():
+        for key, value in state.items():
+            torch.testing.assert_close(value, resumed_opt["state"][index][key], rtol=0, atol=0)
     for key,value in full.model.state_dict().items():
         torch.testing.assert_close(value,resumed.model.state_dict()[key],rtol=0,atol=0)
 

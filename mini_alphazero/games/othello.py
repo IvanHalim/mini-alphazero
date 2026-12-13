@@ -1,3 +1,4 @@
+from functools import lru_cache
 from .base import State
 
 
@@ -5,13 +6,20 @@ class Othello:
     """Standard flipping/pass rules on a 6x6 or 8x8 board; black (+1) starts."""
     directions = ((-1,-1),(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0),(1,1))
 
-    def __init__(self, size=6):
+    def __init__(self, size=6, placement_cache_size=4096):
         if size not in (6, 8):
             raise ValueError("Othello size must be 6 or 8")
+        if not isinstance(placement_cache_size, int) or placement_cache_size < 0:
+            raise ValueError("placement_cache_size must be a nonnegative integer")
         self.size = size
         self.name = f"othello{size}"
         self.pass_action = size * size
         self.action_size = self.pass_action + 1
+        # Within one board size, State(board, to_play) determines every capture.
+        # Switching sides on a pass produces a different key. Zero keeps the
+        # uncached directional rule available for comparison.
+        if placement_cache_size:
+            self.placements = lru_cache(maxsize=placement_cache_size)(self.placements)
 
     def initial_state(self):
         n, m = self.size, self.size // 2

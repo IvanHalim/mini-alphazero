@@ -1,6 +1,15 @@
 {
   "status": "passed",
-  "installed_wheel_import": true,
+  "fresh_wheel_install": true,
+  "python": "3.12.16",
+  "torch": "2.6.0",
+  "numpy": "2.5.5",
+  "isolated_site_packages_import": true,
   "browser_template_packaged": true,
-  "checkpoint_load_and_search": true
+  "exact_positions": 4520,
+  "search_simulations": 8,
+  "bundled_search_actions": {
+    "tictactoe": 4,
+    "othello6": 8
+  }
 }

@@ -40,14 +40,16 @@ def visit_policy(visits, legal, temperature, rng):
         result[int(rng.choice(best))] = 1.0
     else:
         # A log-domain calculation also works for very small positive temperatures.
-        weights = np.full(len(counts), -np.inf)
         positive = counts > 0
-        weights[positive] = np.log(counts[positive]) / temperature
         if not positive.any():
             result[legal] = 1 / len(legal)
         else:
-            weights = np.exp(weights - weights.max())
-            result[legal] = weights / weights.sum()
+            logs = np.log(counts[positive])
+            # Shift before division. At subnormal temperatures a negative overflow
+            # means exactly the desired zero weight, while maxima still give exp(0).
+            with np.errstate(over="ignore"):
+                weights = np.exp((logs - logs.max()) / temperature)
+            result[legal[positive]] = weights / weights.sum()
     return result
 
 
@@ -90,26 +92,33 @@ class MCTS:
         if not math.isfinite(float(value)) or abs(value) > 1.000001:
             raise ValueError("Evaluator value must be in [-1, 1]")
         probabilities = np.maximum(priors[list(legal)], 0)
-        total = probabilities.sum()
+        with np.errstate(over="ignore"):
+            total = probabilities.sum()
+        if math.isinf(total):
+            probabilities /= probabilities.max()
+            total = probabilities.sum()
         probabilities = probabilities / total if total > 0 else np.ones(len(legal))/len(legal)
         node.children = {a: Node(self.game.next_state(node.state, a), float(p))
                          for a, p in zip(legal, probabilities)}
         return float(value)
 
     def select(self, node):
-        actions, scores = [], []
-        for action, child in node.children.items():
+        scale = (math.log(max(1, node.visits)) if self.mode == "uct"
+                 else math.sqrt(max(1, node.visits)))
+        best_score, best = -math.inf, []
+        for child in node.children.values():
             # The child speaks for the opponent. Negate before comparing our moves.
             q = -child.mean_value
             if self.mode == "uct":
-                score = (q + self.c * math.sqrt(math.log(max(1, node.visits))/child.visits)
+                score = (q + self.c * math.sqrt(scale/child.visits)
                          if child.visits else math.inf)
             else:
-                score = q + self.c * child.prior * math.sqrt(max(1, node.visits))/(1+child.visits)
-            actions.append(action)
-            scores.append(score)
-        best = np.flatnonzero(np.asarray(scores) == max(scores))
-        return node.children[actions[int(self.rng.choice(best))]]
+                score = q + self.c * child.prior * scale/(1+child.visits)
+            if score > best_score:
+                best_score, best = score, [child]
+            elif score == best_score:
+                best.append(child)
+        return best[0] if len(best) == 1 else best[int(self.rng.integers(len(best)))]
 
     def search(self, state, temperature=0, noise_fraction=0.0, dirichlet_alpha=0.3):
         if not 0 <= noise_fraction <= 1 or not math.isfinite(dirichlet_alpha) or dirichlet_alpha <= 0:

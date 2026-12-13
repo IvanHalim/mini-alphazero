@@ -10,6 +10,10 @@ class State:
     board: tuple[int, ...]
     to_play: int = 1
 
+    def __post_init__(self):
+        if not isinstance(self.board, tuple):
+            object.__setattr__(self, "board", tuple(self.board))
+
 
 class Game(Protocol):
     name: str

@@ -4,6 +4,11 @@ import sys
 from pathlib import Path
 
 
+def test_saved_lesson_sources_match_generator():
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([sys.executable, str(root / "tools/build_notebook.py"), "--check"], check=True)
+
+
 def test_standalone_worker_blocks_importable_project(tmp_path):
     root = Path(__file__).resolve().parents[1]
     script = r"""

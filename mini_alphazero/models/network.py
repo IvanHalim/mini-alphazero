@@ -21,20 +21,30 @@ class PolicyValueNet(nn.Module):
 
 
 class NeuralEvaluator:
+    """Predictions for one fixed model. Clear or replace after updating weights."""
     def __init__(self, game, model, cache_size=20000):
         if model.size != game.size or model.action_size != game.action_size:
             raise ValueError("Model and game shapes do not match")
         self.game, self.model = game, model
         self.cache, self.cache_size = {}, cache_size
+        self.model.eval()
 
     def clear(self):
         self.cache.clear()
+        self.model.eval()
 
-    @torch.inference_mode()
     def __call__(self, state):
         if state in self.cache:
             return self.cache[state]
-        self.model.eval()
+        result = self.predict(state)
+        if self.cache_size > 0:
+            if len(self.cache) >= self.cache_size:
+                self.cache.clear()
+            self.cache[state] = result
+        return result
+
+    @torch.inference_mode()
+    def predict(self, state):
         device = next(self.model.parameters()).device
         x = torch.from_numpy(encode(self.game, state)).unsqueeze(0).to(device)
         logits, value = self.model(x)
@@ -42,15 +52,15 @@ class NeuralEvaluator:
         legal = self.game.legal_actions(state)
         if not legal:
             raise ValueError("Evaluator expects a nonterminal state")
-        weights = np.exp(logits[list(legal)] - logits[list(legal)].max())
+        legal_logits = logits[list(legal)]
+        scalar = float(value.item())
+        if not np.isfinite(legal_logits).all() or not np.isfinite(scalar):
+            raise ValueError("Non-finite network prediction")
+        weights = np.exp(legal_logits - legal_logits.max())
         policy = np.zeros(self.game.action_size)
         policy[list(legal)] = weights / weights.sum()
-        result = policy, float(value.item())
-        if len(self.cache) >= self.cache_size:
-            self.cache.clear()
-        if self.cache_size > 0:
-            self.cache[state] = result
-        return result
+        policy.flags.writeable = False
+        return policy, scalar
 
 
 class PolicyAgent:

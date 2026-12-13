@@ -1,0 +1,568 @@
+{
+  "plan": {
+    "training_config": "othello6.json",
+    "seeds": [
+      7,
+      19,
+      41
+    ],
+    "milestones": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "variants": [
+      "standard"
+    ],
+    "budgets": [
+      0,
+      24
+    ],
+    "intermediate_budgets": [
+      0,
+      24
+    ],
+    "opponents": [
+      "random",
+      "minimax"
+    ],
+    "opponent_depth": 2,
+    "evaluation_games": 60,
+    "match_seed": 60000,
+    "position_seed": 90000
+  },
+  "variant": "standard",
+  "training_seed": 7,
+  "game": "othello6",
+  "rows": [
+    {
+      "iteration": 0,
+      "agent": "policy",
+      "simulations": 0,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 38,
+          "draws": 1,
+          "losses": 21,
+          "score": 0.6416666666666667,
+          "score_95pct_hoeffding": [
+            0.46633651490258443,
+            0.816996818430749
+          ],
+          "relative_elo_from_score": 101.20890783715816,
+          "by_seat": {
+            "first": {
+              "wins": 18,
+              "draws": 1,
+              "losses": 11
+            },
+            "second": {
+              "wins": 20,
+              "draws": 0,
+              "losses": 10
+            }
+          },
+          "mean_moves": 32.43333333333333,
+          "total_passes": 39,
+          "games_with_pass": 27,
+          "seconds": 0.17238637500031473
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 0,
+          "draws": 0,
+          "losses": 60,
+          "score": 0.0,
+          "score_95pct_hoeffding": [
+            0,
+            0.17533015176408231
+          ],
+          "relative_elo_from_score": null,
+          "by_seat": {
+            "first": {
+              "wins": 0,
+              "draws": 0,
+              "losses": 30
+            },
+            "second": {
+              "wins": 0,
+              "draws": 0,
+              "losses": 30
+            }
+          },
+          "mean_moves": 33.516666666666666,
+          "total_passes": 108,
+          "games_with_pass": 54,
+          "seconds": 0.9134522920003292
+        }
+      },
+      "evaluation_seconds": 1.0858423750005386
+    },
+    {
+      "iteration": 0,
+      "agent": "neural",
+      "simulations": 24,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 35,
+          "draws": 4,
+          "losses": 21,
+          "score": 0.6166666666666667,
+          "score_95pct_hoeffding": [
+            0.4413365149025844,
+            0.791996818430749
+          ],
+          "relative_elo_from_score": 82.58955521976088,
+          "by_seat": {
+            "first": {
+              "wins": 17,
+              "draws": 1,
+              "losses": 12
+            },
+            "second": {
+              "wins": 18,
+              "draws": 3,
+              "losses": 9
+            }
+          },
+          "mean_moves": 32.65,
+          "total_passes": 43,
+          "games_with_pass": 25,
+          "seconds": 2.9916094159998465
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 2,
+          "draws": 2,
+          "losses": 56,
+          "score": 0.05,
+          "score_95pct_hoeffding": [
+            0,
+            0.22533015176408233
+          ],
+          "relative_elo_from_score": -511.50144038113154,
+          "by_seat": {
+            "first": {
+              "wins": 1,
+              "draws": 2,
+              "losses": 27
+            },
+            "second": {
+              "wins": 1,
+              "draws": 0,
+              "losses": 29
+            }
+          },
+          "mean_moves": 33.2,
+          "total_passes": 148,
+          "games_with_pass": 48,
+          "seconds": 4.466420583000399
+        }
+      },
+      "evaluation_seconds": 7.458032542000183
+    },
+    {
+      "iteration": 4,
+      "agent": "policy",
+      "simulations": 0,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 23,
+          "draws": 3,
+          "losses": 34,
+          "score": 0.4083333333333333,
+          "score_95pct_hoeffding": [
+            0.233003181569251,
+            0.5836634850974156
+          ],
+          "relative_elo_from_score": -64.42490747622466,
+          "by_seat": {
+            "first": {
+              "wins": 12,
+              "draws": 2,
+              "losses": 16
+            },
+            "second": {
+              "wins": 11,
+              "draws": 1,
+              "losses": 18
+            }
+          },
+          "mean_moves": 32.65,
+          "total_passes": 41,
+          "games_with_pass": 29,
+          "seconds": 0.18686904200058052
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 0,
+          "draws": 0,
+          "losses": 60,
+          "score": 0.0,
+          "score_95pct_hoeffding": [
+            0,
+            0.17533015176408231
+          ],
+          "relative_elo_from_score": null,
+          "by_seat": {
+            "first": {
+              "wins": 0,
+              "draws": 0,
+              "losses": 30
+            },
+            "second": {
+              "wins": 0,
+              "draws": 0,
+              "losses": 30
+            }
+          },
+          "mean_moves": 33.166666666666664,
+          "total_passes": 127,
+          "games_with_pass": 46,
+          "seconds": 1.6908015829994838
+        }
+      },
+      "evaluation_seconds": 1.877673957999832
+    },
+    {
+      "iteration": 4,
+      "agent": "neural",
+      "simulations": 24,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 49,
+          "draws": 2,
+          "losses": 9,
+          "score": 0.8333333333333334,
+          "score_95pct_hoeffding": [
+            0.6580031815692511,
+            1
+          ],
+          "relative_elo_from_score": 279.5880017344076,
+          "by_seat": {
+            "first": {
+              "wins": 24,
+              "draws": 1,
+              "losses": 5
+            },
+            "second": {
+              "wins": 25,
+              "draws": 1,
+              "losses": 4
+            }
+          },
+          "mean_moves": 32.43333333333333,
+          "total_passes": 27,
+          "games_with_pass": 22,
+          "seconds": 2.8162414999997054
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 9,
+          "draws": 0,
+          "losses": 51,
+          "score": 0.15,
+          "score_95pct_hoeffding": [
+            0,
+            0.3253301517640823
+          ],
+          "relative_elo_from_score": -301.33106666344463,
+          "by_seat": {
+            "first": {
+              "wins": 9,
+              "draws": 0,
+              "losses": 21
+            },
+            "second": {
+              "wins": 0,
+              "draws": 0,
+              "losses": 30
+            }
+          },
+          "mean_moves": 32.86666666666667,
+          "total_passes": 74,
+          "games_with_pass": 33,
+          "seconds": 4.794200999999703
+        }
+      },
+      "evaluation_seconds": 7.610445667000022
+    },
+    {
+      "iteration": 8,
+      "agent": "policy",
+      "simulations": 0,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 36,
+          "draws": 7,
+          "losses": 17,
+          "score": 0.6583333333333333,
+          "score_95pct_hoeffding": [
+            0.48300318156925104,
+            0.8336634850974156
+          ],
+          "relative_elo_from_score": 113.93729382828238,
+          "by_seat": {
+            "first": {
+              "wins": 15,
+              "draws": 5,
+              "losses": 10
+            },
+            "second": {
+              "wins": 21,
+              "draws": 2,
+              "losses": 7
+            }
+          },
+          "mean_moves": 32.36666666666667,
+          "total_passes": 27,
+          "games_with_pass": 21,
+          "seconds": 0.1689503750003496
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 5,
+          "draws": 0,
+          "losses": 55,
+          "score": 0.08333333333333333,
+          "score_95pct_hoeffding": [
+            0,
+            0.25866348509741566
+          ],
+          "relative_elo_from_score": -416.55707406329,
+          "by_seat": {
+            "first": {
+              "wins": 0,
+              "draws": 0,
+              "losses": 30
+            },
+            "second": {
+              "wins": 5,
+              "draws": 0,
+              "losses": 25
+            }
+          },
+          "mean_moves": 33.05,
+          "total_passes": 74,
+          "games_with_pass": 44,
+          "seconds": 1.2328173329997298
+        }
+      },
+      "evaluation_seconds": 1.4017716250000376
+    },
+    {
+      "iteration": 8,
+      "agent": "neural",
+      "simulations": 24,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 54,
+          "draws": 0,
+          "losses": 6,
+          "score": 0.9,
+          "score_95pct_hoeffding": [
+            0.7246698482359177,
+            1
+          ],
+          "relative_elo_from_score": 381.69700377572997,
+          "by_seat": {
+            "first": {
+              "wins": 26,
+              "draws": 0,
+              "losses": 4
+            },
+            "second": {
+              "wins": 28,
+              "draws": 0,
+              "losses": 2
+            }
+          },
+          "mean_moves": 32.233333333333334,
+          "total_passes": 15,
+          "games_with_pass": 14,
+          "seconds": 2.536160707999443
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 18,
+          "draws": 0,
+          "losses": 42,
+          "score": 0.3,
+          "score_95pct_hoeffding": [
+            0.12466984823591767,
+            0.47533015176408233
+          ],
+          "relative_elo_from_score": -147.19071411783776,
+          "by_seat": {
+            "first": {
+              "wins": 16,
+              "draws": 0,
+              "losses": 14
+            },
+            "second": {
+              "wins": 2,
+              "draws": 0,
+              "losses": 28
+            }
+          },
+          "mean_moves": 33.13333333333333,
+          "total_passes": 76,
+          "games_with_pass": 42,
+          "seconds": 3.6404349589993217
+        }
+      },
+      "evaluation_seconds": 6.176599499999611
+    },
+    {
+      "iteration": 12,
+      "agent": "policy",
+      "simulations": 0,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 40,
+          "draws": 8,
+          "losses": 12,
+          "score": 0.7333333333333333,
+          "score_95pct_hoeffding": [
+            0.558003181569251,
+            0.9086634850974156
+          ],
+          "relative_elo_from_score": 175.733077532105,
+          "by_seat": {
+            "first": {
+              "wins": 17,
+              "draws": 5,
+              "losses": 8
+            },
+            "second": {
+              "wins": 23,
+              "draws": 3,
+              "losses": 4
+            }
+          },
+          "mean_moves": 32.333333333333336,
+          "total_passes": 25,
+          "games_with_pass": 19,
+          "seconds": 0.1283350829999108
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 0,
+          "draws": 0,
+          "losses": 60,
+          "score": 0.0,
+          "score_95pct_hoeffding": [
+            0,
+            0.17533015176408231
+          ],
+          "relative_elo_from_score": null,
+          "by_seat": {
+            "first": {
+              "wins": 0,
+              "draws": 0,
+              "losses": 30
+            },
+            "second": {
+              "wins": 0,
+              "draws": 0,
+              "losses": 30
+            }
+          },
+          "mean_moves": 33.733333333333334,
+          "total_passes": 122,
+          "games_with_pass": 52,
+          "seconds": 1.089603000000352
+        }
+      },
+      "evaluation_seconds": 1.2179401670000516
+    },
+    {
+      "iteration": 12,
+      "agent": "neural",
+      "simulations": 24,
+      "matches": {
+        "random": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 53,
+          "draws": 2,
+          "losses": 5,
+          "score": 0.9,
+          "score_95pct_hoeffding": [
+            0.7246698482359177,
+            1
+          ],
+          "relative_elo_from_score": 381.69700377572997,
+          "by_seat": {
+            "first": {
+              "wins": 28,
+              "draws": 1,
+              "losses": 1
+            },
+            "second": {
+              "wins": 25,
+              "draws": 1,
+              "losses": 4
+            }
+          },
+          "mean_moves": 32.333333333333336,
+          "total_passes": 22,
+          "games_with_pass": 19,
+          "seconds": 2.69660979100081
+        },
+        "minimax": {
+          "games": 60,
+          "seed": 60000,
+          "wins": 21,
+          "draws": 0,
+          "losses": 39,
+          "score": 0.35,
+          "score_95pct_hoeffding": [
+            0.17466984823591766,
+            0.5253301517640823
+          ],
+          "relative_elo_from_score": -107.53812491703198,
+          "by_seat": {
+            "first": {
+              "wins": 17,
+              "draws": 0,
+              "losses": 13
+            },
+            "second": {
+              "wins": 4,
+              "draws": 0,
+              "losses": 26
+            }
+          },
+          "mean_moves": 32.96666666666667,
+          "total_passes": 67,
+          "games_with_pass": 34,
+          "seconds": 3.615224500000295
+        }
+      },
+      "evaluation_seconds": 6.311836333999963
+    }
+  ]
+}

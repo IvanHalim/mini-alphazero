@@ -10,5 +10,9 @@
   "tictactoe_training.pt": {
     "bytes": 517020,
     "sha256": "5bf4c64967986607e3eaacbb45f9823872180084d0b41a55e7d851e36dc52e8b"
+  },
+  "othello6_training.pt": {
+    "bytes": 3428490,
+    "sha256": "1dd9d59236a4feb50431a66f4adc76165032085819b1d158e25a80b4df1f47ad"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "python": "3.12.16",
+  "ipykernel": "7.4.0",
+  "nbconvert": "7.17.2",
+  "code_cells": 44,
+  "error_outputs": 0,
+  "schema": "passed",
+  "sequential_execution_counts": true,
+  "svg_outputs": 6,
+  "fresh_kernel": true
+}

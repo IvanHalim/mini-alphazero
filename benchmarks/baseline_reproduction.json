@@ -1,0 +1,667 @@
+{
+  "revision": "cf9a8e1",
+  "python": "3.12.16",
+  "torch": "2.6.0",
+  "numpy": "2.5.5",
+  "tests": 44,
+  "tests_seconds": 3.36,
+  "starter_artifacts": {
+    "tictactoe_training.pt": {
+      "bytes": 517020,
+      "sha256": "5bf4c64967986607e3eaacbb45f9823872180084d0b41a55e7d851e36dc52e8b"
+    },
+    "tictactoe.pt": {
+      "bytes": 28251,
+      "sha256": "38072951f6099c13cda1b5ad86d9c776b538f413bdb19c84bf3b45ec35bf1f59"
+    },
+    "tictactoe_history.json": {
+      "bytes": 2552,
+      "sha256": "7628790f8829664141cf0ebabc2e03bc03c88ba83e9135b3fef0c96240bb1ecd"
+    }
+  },
+  "starter_retraining": {
+    "history": [
+      {
+        "iteration": 1,
+        "positions": 235,
+        "buffer_size": 235,
+        "policy_loss": 2.0631692558526993,
+        "value_loss": 0.6091440722346306,
+        "first_wins": 21,
+        "draws": 8,
+        "second_wins": 3
+      },
+      {
+        "iteration": 2,
+        "positions": 212,
+        "buffer_size": 447,
+        "policy_loss": 1.7589498803019523,
+        "value_loss": 0.5342479810118675,
+        "first_wins": 19,
+        "draws": 7,
+        "second_wins": 6
+      },
+      {
+        "iteration": 3,
+        "positions": 226,
+        "buffer_size": 673,
+        "policy_loss": 1.6365384191274643,
+        "value_loss": 0.5403241563588381,
+        "first_wins": 20,
+        "draws": 6,
+        "second_wins": 6
+      },
+      {
+        "iteration": 4,
+        "positions": 235,
+        "buffer_size": 908,
+        "policy_loss": 1.5732253730297088,
+        "value_loss": 0.5133790202438832,
+        "first_wins": 16,
+        "draws": 11,
+        "second_wins": 5
+      },
+      {
+        "iteration": 5,
+        "positions": 231,
+        "buffer_size": 1139,
+        "policy_loss": 1.5521426618099212,
+        "value_loss": 0.547767260670662,
+        "first_wins": 12,
+        "draws": 11,
+        "second_wins": 9
+      },
+      {
+        "iteration": 6,
+        "positions": 221,
+        "buffer_size": 1360,
+        "policy_loss": 1.5372684627771378,
+        "value_loss": 0.5356468390673399,
+        "first_wins": 21,
+        "draws": 6,
+        "second_wins": 5
+      },
+      {
+        "iteration": 7,
+        "positions": 215,
+        "buffer_size": 1575,
+        "policy_loss": 1.4818466886878014,
+        "value_loss": 0.5283987104892731,
+        "first_wins": 16,
+        "draws": 9,
+        "second_wins": 7
+      },
+      {
+        "iteration": 8,
+        "positions": 241,
+        "buffer_size": 1816,
+        "policy_loss": 1.462847425043583,
+        "value_loss": 0.5126374818384647,
+        "first_wins": 13,
+        "draws": 14,
+        "second_wins": 5
+      },
+      {
+        "iteration": 9,
+        "positions": 238,
+        "buffer_size": 2054,
+        "policy_loss": 1.4111660540103912,
+        "value_loss": 0.4841062933206558,
+        "first_wins": 15,
+        "draws": 13,
+        "second_wins": 4
+      },
+      {
+        "iteration": 10,
+        "positions": 233,
+        "buffer_size": 2287,
+        "policy_loss": 1.3971959039568902,
+        "value_loss": 0.4897292986512184,
+        "first_wins": 13,
+        "draws": 12,
+        "second_wins": 7
+      },
+      {
+        "iteration": 11,
+        "positions": 240,
+        "buffer_size": 2527,
+        "policy_loss": 1.3614095807075501,
+        "value_loss": 0.4383865039795637,
+        "first_wins": 17,
+        "draws": 15,
+        "second_wins": 0
+      },
+      {
+        "iteration": 12,
+        "positions": 236,
+        "buffer_size": 2763,
+        "policy_loss": 1.3458161607384682,
+        "value_loss": 0.43658811375498774,
+        "first_wins": 13,
+        "draws": 15,
+        "second_wins": 4
+      }
+    ],
+    "integer_history_equal": true,
+    "max_loss_difference": 2.682209010451686e-08,
+    "max_parameter_difference": 4.172325134277344e-07
+  },
+  "arena": [
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 68,
+      "draws": 9,
+      "losses": 23,
+      "score": 0.725,
+      "score_95pct_hoeffding": [
+        0.589189848425938,
+        0.8608101515740619
+      ],
+      "relative_elo_from_score": 168.40212509629242,
+      "by_seat": {
+        "first": {
+          "wins": 45,
+          "draws": 4,
+          "losses": 1
+        },
+        "second": {
+          "wins": 23,
+          "draws": 5,
+          "losses": 22
+        }
+      },
+      "mean_moves": 6.8,
+      "agent": "untrained_policy",
+      "opponent": "random",
+      "simulations": 0,
+      "seconds": 0.056
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 94,
+      "draws": 4,
+      "losses": 2,
+      "score": 0.96,
+      "score_95pct_hoeffding": [
+        0.824189848425938,
+        1
+      ],
+      "relative_elo_from_score": 552.0844966846423,
+      "by_seat": {
+        "first": {
+          "wins": 48,
+          "draws": 2,
+          "losses": 0
+        },
+        "second": {
+          "wins": 46,
+          "draws": 2,
+          "losses": 2
+        }
+      },
+      "mean_moves": 6.24,
+      "agent": "trained_policy",
+      "opponent": "random",
+      "simulations": 0,
+      "seconds": 0.035
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 0,
+      "draws": 76,
+      "losses": 24,
+      "score": 0.38,
+      "score_95pct_hoeffding": [
+        0.24418984842593805,
+        0.515810151574062
+      ],
+      "relative_elo_from_score": -85.04323715257749,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 50,
+          "losses": 0
+        },
+        "second": {
+          "wins": 0,
+          "draws": 26,
+          "losses": 24
+        }
+      },
+      "mean_moves": 8.52,
+      "agent": "untrained_puct",
+      "opponent": "minimax",
+      "simulations": 64,
+      "seconds": 4.649
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 0,
+      "draws": 94,
+      "losses": 6,
+      "score": 0.47,
+      "score_95pct_hoeffding": [
+        0.334189848425938,
+        0.6058101515740619
+      ],
+      "relative_elo_from_score": -20.87120466602865,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 50,
+          "losses": 0
+        },
+        "second": {
+          "wins": 0,
+          "draws": 44,
+          "losses": 6
+        }
+      },
+      "mean_moves": 8.88,
+      "agent": "trained_puct",
+      "opponent": "minimax",
+      "simulations": 64,
+      "seconds": 4.519
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 0,
+      "draws": 86,
+      "losses": 14,
+      "score": 0.43,
+      "score_95pct_hoeffding": [
+        0.29418984842593804,
+        0.5658101515740619
+      ],
+      "relative_elo_from_score": -48.96256003716197,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 50,
+          "losses": 0
+        },
+        "second": {
+          "wins": 0,
+          "draws": 36,
+          "losses": 14
+        }
+      },
+      "mean_moves": 8.94,
+      "agent": "trained_policy",
+      "opponent": "minimax",
+      "simulations": 0,
+      "seconds": 2.487
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 0,
+      "draws": 71,
+      "losses": 29,
+      "score": 0.355,
+      "score_95pct_hoeffding": [
+        0.21918984842593803,
+        0.49081015157406194
+      ],
+      "relative_elo_from_score": -103.73254463206946,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 49,
+          "losses": 1
+        },
+        "second": {
+          "wins": 0,
+          "draws": 22,
+          "losses": 28
+        }
+      },
+      "mean_moves": 8.29,
+      "agent": "classical_uct",
+      "opponent": "minimax",
+      "simulations": 64,
+      "seconds": 3.712
+    },
+    {
+      "games": 100,
+      "seed": 20000,
+      "wins": 92,
+      "draws": 8,
+      "losses": 0,
+      "score": 0.96,
+      "score_95pct_hoeffding": [
+        0.824189848425938,
+        1
+      ],
+      "relative_elo_from_score": 552.0844966846423,
+      "by_seat": {
+        "first": {
+          "wins": 48,
+          "draws": 2,
+          "losses": 0
+        },
+        "second": {
+          "wins": 44,
+          "draws": 6,
+          "losses": 0
+        }
+      },
+      "mean_moves": 6.2,
+      "agent": "trained_puct",
+      "opponent": "random",
+      "simulations": 64,
+      "seconds": 1.511
+    }
+  ],
+  "notebook": [
+    {
+      "mode": "project",
+      "status": "passed",
+      "code_cells": 38,
+      "project_imports": "enabled",
+      "explanation_cells": 29,
+      "svg_outputs": 5,
+      "widget_callbacks": "move, inspect and reset passed",
+      "schema_validation": "passed",
+      "seconds": 14.56,
+      "python": "3.12.16",
+      "execution": "Fresh IPython process; Jupyter server/kernel transport not tested"
+    },
+    {
+      "mode": "standalone",
+      "status": "passed",
+      "code_cells": 38,
+      "project_imports": "blocked",
+      "explanation_cells": 29,
+      "svg_outputs": 5,
+      "widget_callbacks": "move, inspect and reset passed",
+      "schema_validation": "passed",
+      "seconds": 7.79,
+      "python": "3.12.16",
+      "execution": "Fresh IPython process; Jupyter server/kernel transport not tested"
+    }
+  ],
+  "notebook_matches": [
+    {
+      "games": 40,
+      "seed": 40000,
+      "wins": 30,
+      "draws": 3,
+      "losses": 7,
+      "score": 0.7875,
+      "score_95pct_hoeffding": [
+        0.5727652958266312,
+        1
+      ],
+      "relative_elo_from_score": 227.55665123012312,
+      "by_seat": {
+        "first": {
+          "wins": 15,
+          "draws": 2,
+          "losses": 3
+        },
+        "second": {
+          "wins": 15,
+          "draws": 1,
+          "losses": 4
+        }
+      },
+      "mean_moves": 6.6,
+      "agent": "Before: network only",
+      "opponent": "random"
+    },
+    {
+      "games": 40,
+      "seed": 40000,
+      "wins": 35,
+      "draws": 5,
+      "losses": 0,
+      "score": 0.9375,
+      "score_95pct_hoeffding": [
+        0.7227652958266312,
+        1
+      ],
+      "relative_elo_from_score": 470.43650362227254,
+      "by_seat": {
+        "first": {
+          "wins": 19,
+          "draws": 1,
+          "losses": 0
+        },
+        "second": {
+          "wins": 16,
+          "draws": 4,
+          "losses": 0
+        }
+      },
+      "mean_moves": 6.95,
+      "agent": "After: network only",
+      "opponent": "random"
+    },
+    {
+      "games": 40,
+      "seed": 40000,
+      "wins": 0,
+      "draws": 30,
+      "losses": 10,
+      "score": 0.375,
+      "score_95pct_hoeffding": [
+        0.1602652958266312,
+        0.5897347041733688
+      ],
+      "relative_elo_from_score": -88.73949984654256,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 20,
+          "losses": 0
+        },
+        "second": {
+          "wins": 0,
+          "draws": 10,
+          "losses": 10
+        }
+      },
+      "mean_moves": 8.5,
+      "agent": "Before: network + MCTS",
+      "opponent": "minimax"
+    },
+    {
+      "games": 40,
+      "seed": 40000,
+      "wins": 0,
+      "draws": 39,
+      "losses": 1,
+      "score": 0.4875,
+      "score_95pct_hoeffding": [
+        0.2727652958266312,
+        0.7022347041733688
+      ],
+      "relative_elo_from_score": -8.687699877294502,
+      "by_seat": {
+        "first": {
+          "wins": 0,
+          "draws": 20,
+          "losses": 0
+        },
+        "second": {
+          "wins": 0,
+          "draws": 19,
+          "losses": 1
+        }
+      },
+      "mean_moves": 8.95,
+      "agent": "After: network + MCTS",
+      "opponent": "minimax"
+    }
+  ],
+  "cli_minimax": {
+    "games": 100,
+    "seed": 10000,
+    "wins": 0,
+    "draws": 93,
+    "losses": 7,
+    "score": 0.465,
+    "score_95pct_hoeffding": [
+      0.32918984842593807,
+      0.600810151574062
+    ],
+    "relative_elo_from_score": -24.360331652509768,
+    "by_seat": {
+      "first": {
+        "wins": 0,
+        "draws": 50,
+        "losses": 0
+      },
+      "second": {
+        "wins": 0,
+        "draws": 43,
+        "losses": 7
+      }
+    },
+    "mean_moves": 8.86,
+    "game": "tictactoe",
+    "agent": "neural",
+    "opponent": "minimax",
+    "simulations": 64,
+    "checkpoint": "checkpoints/tictactoe.pt",
+    "metadata": {
+      "iterations": 12,
+      "config": {
+        "game": "tictactoe",
+        "hidden": 64,
+        "games_per_iteration": 32,
+        "simulations": 64,
+        "steps_per_iteration": 80,
+        "batch_size": 64,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0001,
+        "buffer_size": 10000,
+        "temperature_moves": 6,
+        "noise_fraction": 0.25,
+        "dirichlet_alpha": 0.3,
+        "augment": true,
+        "seed": 7
+      },
+      "trained_by": "self-play"
+    }
+  },
+  "cli_random": {
+    "games": 100,
+    "seed": 10000,
+    "wins": 90,
+    "draws": 8,
+    "losses": 2,
+    "score": 0.94,
+    "score_95pct_hoeffding": [
+      0.804189848425938,
+      1
+    ],
+    "relative_elo_from_score": 477.99064128642186,
+    "by_seat": {
+      "first": {
+        "wins": 48,
+        "draws": 2,
+        "losses": 0
+      },
+      "second": {
+        "wins": 42,
+        "draws": 6,
+        "losses": 2
+      }
+    },
+    "mean_moves": 6.42,
+    "game": "tictactoe",
+    "agent": "policy",
+    "opponent": "random",
+    "simulations": 64,
+    "checkpoint": "checkpoints/tictactoe.pt",
+    "metadata": {
+      "iterations": 12,
+      "config": {
+        "game": "tictactoe",
+        "hidden": 64,
+        "games_per_iteration": 32,
+        "simulations": 64,
+        "steps_per_iteration": 80,
+        "batch_size": 64,
+        "learning_rate": 0.003,
+        "weight_decay": 0.0001,
+        "buffer_size": 10000,
+        "temperature_moves": 6,
+        "noise_fraction": 0.25,
+        "dirichlet_alpha": 0.3,
+        "augment": true,
+        "seed": 7
+      },
+      "trained_by": "self-play"
+    }
+  },
+  "continued_iterations": [
+    {
+      "iteration": 13,
+      "positions": 239,
+      "buffer_size": 3002,
+      "policy_loss": 1.3074764475226401,
+      "value_loss": 0.4405695892870426,
+      "first_wins": 15,
+      "draws": 14,
+      "second_wins": 3
+    },
+    {
+      "iteration": 14,
+      "positions": 256,
+      "buffer_size": 3258,
+      "policy_loss": 1.2989119336009025,
+      "value_loss": 0.4198721803724766,
+      "first_wins": 8,
+      "draws": 20,
+      "second_wins": 4
+    },
+    {
+      "iteration": 15,
+      "positions": 242,
+      "buffer_size": 3500,
+      "policy_loss": 1.2777360141277314,
+      "value_loss": 0.39477182645350695,
+      "first_wins": 11,
+      "draws": 17,
+      "second_wins": 4
+    },
+    {
+      "iteration": 16,
+      "positions": 241,
+      "buffer_size": 3741,
+      "policy_loss": 1.2641455247998237,
+      "value_loss": 0.3948469877243042,
+      "first_wins": 13,
+      "draws": 16,
+      "second_wins": 3
+    },
+    {
+      "iteration": 17,
+      "positions": 249,
+      "buffer_size": 3990,
+      "policy_loss": 1.2468499347567559,
+      "value_loss": 0.37876194939017294,
+      "first_wins": 11,
+      "draws": 18,
+      "second_wins": 3
+    },
+    {
+      "iteration": 18,
+      "positions": 242,
+      "buffer_size": 4232,
+      "policy_loss": 1.2606905952095986,
+      "value_loss": 0.38010465875267985,
+      "first_wins": 13,
+      "draws": 15,
+      "second_wins": 4
+    }
+  ]
+}

@@ -8,8 +8,14 @@ from mini_alphazero.factory import make_agent
 from mini_alphazero.web.server import serve
 
 
+def bundled_models():
+    root = Path(__file__).resolve().parent
+    paths = {"tictactoe": root / "checkpoints/tictactoe.pt",
+             "othello6": root / "evidence/othello6/standard/seed-7/model-012.pt"}
+    return {name: path for name, path in paths.items() if path.is_file()}
+
+
 def main():
-    root=Path(__file__).resolve().parent
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cli',action='store_true',help='Use terminal instead of browser app')
     parser.add_argument('--game',choices=('tictactoe','othello6','othello8'),default='tictactoe',help='Terminal mode game')
@@ -20,15 +26,18 @@ def main():
     parser.add_argument('--port',type=int,default=8765)
     args=parser.parse_args()
     torch.set_num_threads(1)
-    default=root/'checkpoints/tictactoe.pt'
+    defaults = bundled_models()
     if not args.cli:
-        paths=([default] if default.exists() else [])+([args.checkpoint] if args.checkpoint else [])
+        paths = list(defaults.values()) + ([args.checkpoint] if args.checkpoint else [])
         serve(paths,args.port)
         return
     game=make_game(args.game)
     model=None
     if args.agent in ('neural','policy'):
-        loaded,model,_=load_model(args.checkpoint or default)
+        checkpoint = args.checkpoint or defaults.get(game.name)
+        if checkpoint is None:
+            parser.error("This game needs --checkpoint for neural play")
+        loaded,model,_=load_model(checkpoint)
         if loaded.name!=game.name:parser.error('Checkpoint does not match --game')
     agent=make_agent(game,args.agent,42,args.simulations,model)
     state=game.initial_state()

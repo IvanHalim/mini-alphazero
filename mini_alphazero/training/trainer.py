@@ -44,11 +44,15 @@ class TrainConfig:
             raise ValueError("weight_decay must be finite and nonnegative")
 
 
-@dataclass
+@dataclass(frozen=True)
 class Example:
     state: State
     policy: tuple[float, ...]
     value: float
+
+    def __post_init__(self):
+        if not isinstance(self.policy, tuple):
+            object.__setattr__(self, "policy", tuple(float(p) for p in self.policy))
 
 
 def augment_example(game, example, symmetry):
@@ -104,7 +108,7 @@ def training_step(model, optimizer, game, buffer, config, rng):
         raise RuntimeError("Non-finite training loss")
     optimizer.zero_grad(set_to_none=True)
     loss.backward()
-    torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0, error_if_nonfinite=True)
     optimizer.step()
     return float(policy_loss.item()), float(value_loss.item())
 
